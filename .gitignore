@@ -1,0 +1,26 @@
+# Segredos e configurações locais (nunca enviar)
+.env
+.env.*
+*.key
+*.pem
+.claude/
+.vscode/
+.idea/
+
+# Pacotes gerados (recriados a partir de site/)
+*.zip
+*.rar
+MQS-site-para-Netlify/
+
+# Fotos em alta resolução (entregues à parte em RAR; o site usa as versões em site/assets/img)
+MQS-Fotos-Alta-Resolucao/
+
+# Ficheiros temporários
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Rascunho interno (não faz parte do projecto)
+MENSAGEM-PARA-DESENVOLVEDOR.txt

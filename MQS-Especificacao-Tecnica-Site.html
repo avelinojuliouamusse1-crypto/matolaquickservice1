@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>MQS — Especificação Técnica do Website</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm;
+    @bottom-left { content: "Matola Quick Service, LDA — Especificação Técnica do Website v1.0"; font: 8pt Arial, sans-serif; color: #888; }
+    @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 8pt Arial, sans-serif; color: #888; }
+  }
+  @page :first { margin: 0; @bottom-left { content: none } @bottom-right { content: none } }
+  :root { --red:#E31E24; --dark:#1D1D1F; --grey:#F4F2F3; --line:#DDD; --mut:#555; }
+  * { box-sizing: border-box; }
+  body { font: 10pt/1.5 "Segoe UI", Arial, sans-serif; color: var(--dark); margin: 0; background:#fff; }
+  h1,h2,h3,h4 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+  h2 { font-size: 19pt; margin: 0 0 4mm; padding-top: 2mm; border-bottom: 2px solid var(--red); padding-bottom: 2mm; break-after: avoid; }
+  h2 .n { color: var(--red); margin-right: 3mm; }
+  h3 { font-size: 13pt; margin: 6mm 0 2mm; break-after: avoid; }
+  h4 { font-size: 10.5pt; margin: 4mm 0 1mm; font-family: "Segoe UI", Arial, sans-serif; text-transform: uppercase; letter-spacing: .04em; color: var(--red); break-after: avoid; }
+  p { margin: 0 0 2.5mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  section.chap { break-before: page; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; break-inside: auto; }
+  th { background: var(--dark); color: #fff; text-align: left; padding: 1.8mm 2mm; font-weight: 600; }
+  td { border-bottom: 1px solid var(--line); padding: 1.6mm 2mm; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tr:nth-child(even) td { background: #FAFAFA; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; background: #F1F1F1; padding: 0 1mm; border-radius: 1mm; }
+  pre { font-family: Consolas, monospace; font-size: 8.3pt; background: #1D1D1F; color: #EEE; padding: 3mm 4mm; border-radius: 2mm; white-space: pre-wrap; break-inside: avoid; }
+  .fill { background: #FFF3B0; border: 1px dashed #C9A400; padding: 0 1.2mm; border-radius: 1mm; font-weight: 600; color: #6B5200; white-space: normal; }
+  .note { border-left: 4px solid var(--red); background: #FFF1F1; padding: 3mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .ok { border-left: 4px solid #1E8E3E; background: #EEF8F0; padding: 3mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .must { color: var(--red); font-weight: 700; }
+  .tag { display:inline-block; font-size: 7.5pt; font-weight: 700; padding: .3mm 1.6mm; border-radius: 3mm; background: var(--dark); color:#fff; vertical-align: middle; }
+  .tag.r { background: var(--red); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .card { border: 1px solid var(--line); border-radius: 2mm; padding: 3mm 4mm; break-inside: avoid; }
+  .small { font-size: 8.5pt; color: var(--mut); }
+
+  /* Cover */
+  .cover { height: 297mm; background: var(--dark); color: #fff; position: relative; padding: 30mm 22mm; overflow: hidden; }
+  .cover .bar { position: absolute; left: 0; top: 0; width: 14mm; height: 100%; background: var(--red); }
+  .cover .logo { font: 700 44pt Georgia, serif; letter-spacing: -1px; }
+  .cover .logo span { color: var(--red); }
+  .cover .sub { font-size: 10pt; letter-spacing: .25em; text-transform: uppercase; color: #BBB; margin-bottom: 40mm; }
+  .cover h1 { font-size: 34pt; margin: 0 0 6mm; max-width: 150mm; }
+  .cover .lead { font-size: 13pt; color: #DDD; max-width: 140mm; }
+  .cover .meta { position: absolute; bottom: 25mm; left: 22mm; right: 22mm; font-size: 9.5pt; color: #BBB; border-top: 1px solid #444; padding-top: 5mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+  .cover .meta b { color: #fff; display: block; }
+
+  /* Wireframe */
+  .wf { border: 1px solid #BBB; border-radius: 2mm; padding: 2mm; background: #FAFAFA; font-size: 8pt; }
+  .wf div { border: 1px dashed #AAA; border-radius: 1.5mm; padding: 1.5mm 2mm; margin-bottom: 1.5mm; background: #fff; }
+  .wf .h { background: var(--dark); color: #fff; border-style: solid; }
+  .wf .r { background: #FDE3E4; border-color: var(--red); }
+  .wf .row { display: grid; gap: 1.5mm; border: none; padding: 0; background: none; margin-bottom: 1.5mm; }
+  .wf .row > div { margin: 0; }
+  .wf b { color: var(--red); }
+
+  .toc { columns: 2; column-gap: 8mm; font-size: 10pt; }
+  .toc div { break-inside: avoid; padding: 1mm 0; border-bottom: 1px dotted #CCC; }
+  .toc b { color: var(--red); display: inline-block; width: 8mm; }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="cover">
+  <div class="bar"></div>
+  <div class="logo">MQS<span>.</span></div>
+  <div class="sub">Matola Quick Service, LDA · Desde 2003</div>
+  <h1>Especificação Técnica e Guia de Desenvolvimento do Website</h1>
+  <p class="lead">Website institucional, portfólio e máquina de pedidos de orçamento: Mobiliário &amp; Interiores, Eletrodomésticos, Escritório &amp; Institucional, Logística &amp; Transporte e Peças Auto.</p>
+  <div class="meta">
+    <div><b>Versão</b>1.0 — 28 Nov 2026</div>
+    <div><b>Destinatário</b>Equipa / empresa de desenvolvimento</div>
+    <div><b>Domínio</b>matolaquickservice.co.mz</div>
+  </div>
+</div>
+
+<!-- ÍNDICE -->
+<section class="chap">
+  <h2>Índice</h2>
+  <div class="toc">
+    <div><b>0</b>Como ler este documento</div>
+    <div><b>1</b>Resumo do projecto</div>
+    <div><b>2</b>Regras obrigatórias para o desenvolvedor</div>
+    <div><b>3</b>Identidade visual e design</div>
+    <div><b>4</b>Mapa do site</div>
+    <div><b>5</b>Componentes globais</div>
+    <div><b>6</b>Especificação página a página</div>
+    <div><b>7</b>Formulários e processo de pedidos</div>
+    <div><b>8</b>Destaques: eventos, promoções e acção social</div>
+    <div><b>9</b>Vídeo</div>
+    <div><b>10</b>Facebook, Instagram e WhatsApp</div>
+    <div><b>11</b>Arquitectura técnica</div>
+    <div><b>12</b>Gestão de conteúdos pela empresa</div>
+    <div><b>13</b>Segurança</div>
+    <div><b>14</b>Desempenho, SEO, idiomas e acessibilidade</div>
+    <div><b>15</b>Analítica e relatórios</div>
+    <div><b>16</b>Alojamento, domínio, email e cópias de segurança</div>
+    <div><b>17</b>Plano de trabalho passo a passo</div>
+    <div><b>18</b>Entregáveis e critérios de aceitação</div>
+    <div><b>19</b>Manutenção a longo prazo (20 anos)</div>
+    <div><b>20</b>Lista de conteúdos a preencher</div>
+  </div>
+
+  <h3>0. Como ler este documento</h3>
+  <p>Este documento descreve <b>o que</b> o site deve fazer, <b>como</b> deve ser construído e <b>o que</b> deve ser entregue à Matola Quick Service (MQS). Está escrito para ser seguido passo a passo.</p>
+  <ul>
+    <li><span class="must">OBRIGATÓRIO</span> — requisito sem o qual o trabalho não é aceite.</li>
+    <li><span class="tag">Recomendado</span> — boa prática esperada; qualquer alternativa deve ser justificada por escrito.</li>
+    <li><span class="fill">[A PREENCHER: …]</span> — informação que a MQS ainda tem de fornecer. O desenvolvedor deve deixar o espaço preparado e editável no painel, nunca inventar o conteúdo.</li>
+  </ul>
+  <div class="note"><b>Referências visuais:</b> as imagens de outras empresas (Emons, Logamax, Bau Cargo, cartazes de peças auto) servem apenas como <b>inspiração de estrutura</b>. É proibido copiar logótipos, textos, fotografias ou ilustrações dessas marcas. Todas as imagens do site final têm de ser da MQS ou ter licença de uso.</div>
+</section>
+
+<!-- 1 -->
+<section class="chap">
+  <h2><span class="n">1</span>Resumo do projecto</h2>
+  <h3>1.1 Quem é a MQS</h3>
+  <p>A Matola Quick Service, LDA começou em Maputo em <b>2003</b>, como uma pequena unidade de fornecimento de eletrodomésticos, acessórios automóveis e equipamento de som, com preço competitivo e qualidade consistente. Ao longo dos anos apoiou <b>instituições governamentais, ONGs e mega-projectos</b> em Moçambique. Hoje, com o apoio de <b>parceiros sul-africanos</b>, fornece materiais industriais, dispositivos e artigos de alta tecnologia, mobiliário por medida e decoração de interiores, logística e transporte, e peças auto.</p>
+  <p class="small">Lema actual: “Qualidade, confiança e soluções à sua medida.”</p>
+
+  <h3>1.2 Objectivo do site</h3>
+  <ol>
+    <li><b>Vender através de pedidos de orçamento</b>: cada página leva o visitante a pedir orçamento ou a falar por WhatsApp.</li>
+    <li><b>Portfólio e história</b>: mostrar trabalho real, clientes e 20+ anos de experiência para gerar confiança.</li>
+    <li><b>Canal institucional (B2B)</b>: permitir que empresas, ONGs e Governo registem a MQS como fornecedor e peçam apresentação.</li>
+    <li><b>Montra de novidades</b>: promoções, eventos e acções sociais em destaque.</li>
+  </ol>
+  <div class="note"><b>O site NÃO é uma loja online.</b> Não há carrinho, pagamentos online, stock ou contas de cliente. Há catálogo visual, preços indicativos opcionais e formulários.</div>
+
+  <h3>1.3 Públicos</h3>
+  <table>
+    <tr><th style="width:28%">Público</th><th>O que procura</th><th style="width:28%">Acção principal</th></tr>
+    <tr><td>Famílias / particulares</td><td>Cozinha, sala, quarto, roupeiros, eletrodomésticos</td><td>Pedir orçamento / WhatsApp</td></tr>
+    <tr><td>Empresas e escritórios</td><td>Mobiliário de escritório, salas de reunião, equipamentos</td><td>Pedir proposta</td></tr>
+    <tr><td>Governo, ONGs, projectos</td><td>Fornecedor fiável, logística, distribuição</td><td>Pedir apresentação / registo de fornecedor</td></tr>
+    <tr><td>Donos de viaturas e frotas</td><td>Peças e acessórios auto</td><td>Pedir peça (marca, modelo, ano)</td></tr>
+  </table>
+
+  <h3>1.4 Áreas de negócio (divisões)</h3>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:32%">Divisão</th><th>Linhas</th></tr>
+    <tr><td>1</td><td>Mobiliário por Medida &amp; Interiores</td><td>Cozinhas (em L, em U, Linear, com Ilha, nichos e garrafeiras iluminadas, detalhes e acabamentos), Sala (painéis de TV, mesas de centro), Quartos (cabeceiras, toucadores, roupeiros e closets, quartos infantis), Hall de entrada (espelhos, consolas), Aparadores e buffets, Home office, Decoração</td></tr>
+    <tr><td>2</td><td>Eletrodomésticos &amp; Equipamentos</td><td>Fornos e micro-ondas, placas a gás e eléctricas, lava-loiças e torneiras, frigoríficos, som e tecnologia <span class="fill">[A PREENCHER: confirmar lista completa]</span></td></tr>
+    <tr><td>3</td><td>Escritório &amp; Institucional</td><td>Mobiliário de escritório, salas de reunião, material de escritório, materiais industriais e alta tecnologia via parceiros sul-africanos</td></tr>
+    <tr><td>4</td><td>Logística &amp; Transporte</td><td>Ver capítulo 6.5 (baseado na carta de apresentação)</td></tr>
+    <tr><td>5</td><td>Peças &amp; Acessórios Auto</td><td>Suspensão (amortecedores, rótulas), travões, filtros, correias, rolamentos, baterias, óleos, iluminação <span class="fill">[A PREENCHER: marcas/modelos que trabalham]</span></td></tr>
+  </table>
+</section>
+
+<!-- 2 -->
+<section class="chap">
+  <h2><span class="n">2</span>Regras obrigatórias para o desenvolvedor</h2>
+  <p>A MQS quer um site que <b>funcione 20 anos sem stress</b>, que <b>qualquer funcionário consiga actualizar</b> e que possa ser mantido por <b>qualquer outro desenvolvedor</b> no futuro. Estas regras estão acima de qualquer preferência pessoal de quem desenvolve.</p>
+
+  <h3>2.1 Propriedade e entrega</h3>
+  <ol>
+    <li><span class="must">OBRIGATÓRIO</span> Todo o código-fonte (tema, plugin próprio, configurações, scripts) é propriedade da MQS e é entregue num repositório Git em nome da MQS (GitHub/GitLab, conta da empresa).</li>
+    <li><span class="must">OBRIGATÓRIO</span> Domínio, alojamento, email, Google, Meta, licenças de plugins e todas as contas são registados <b>em nome e com email da MQS</b>. O desenvolvedor recebe apenas acesso de utilizador.</li>
+    <li><span class="must">OBRIGATÓRIO</span> Entrega de todas as palavras-passe num cofre (ex.: Bitwarden da empresa) e não por email ou WhatsApp.</li>
+    <li><span class="must">OBRIGATÓRIO</span> Nada pode ficar “só na cabeça” do desenvolvedor: tudo documentado (capítulo 18).</li>
+  </ol>
+
+  <h3>2.2 Minimalismo</h3>
+  <ol>
+    <li>Usar tecnologia <b>padrão, popular e documentada</b>: WordPress + tema próprio leve (capítulo 11).</li>
+    <li><span class="must">PROIBIDO</span> construtores visuais pesados (Elementor, Divi, WPBakery, Avada e semelhantes): criam dependência, deixam o site lento e difícil de migrar.</li>
+    <li><span class="must">PROIBIDO</span> temas comprados com “dezenas de demos”, frameworks JavaScript (React, Vue, Next.js) no front-end, sliders pesados e animações complexas.</li>
+    <li>Número máximo de plugins: <b>10</b>, todos da lista aprovada (11.4). Qualquer plugin extra precisa de aprovação escrita da MQS.</li>
+    <li>Código simples e comentado em português ou inglês; nomes claros; sem código ofuscado ou minificado sem a versão original.</li>
+    <li>Cada funcionalidade nova deve poder ser desligada sem partir o resto do site.</li>
+  </ol>
+
+  <h3>2.3 Facilidade de gestão</h3>
+  <ol>
+    <li>Toda a informação visível (textos, imagens, vídeos, números, contactos, emails de notificação, número de WhatsApp, links de redes sociais) é editável no painel <b>sem mexer em código</b>.</li>
+    <li>Páginas montadas com <b>blocos e padrões (patterns)</b> pré-desenhados com o estilo da MQS: o utilizador escolhe um bloco e troca o conteúdo.</li>
+    <li>Um funcionário sem formação técnica deve conseguir, sozinho e em menos de 10 minutos: publicar um destaque, adicionar um projecto ao portfólio, trocar o vídeo do hero, mudar um email de notificação e exportar os pedidos do mês.</li>
+  </ol>
+</section>
+
+<!-- 3 -->
+<section class="chap">
+  <h2><span class="n">3</span>Identidade visual e design</h2>
+  <p>Partir do rascunho aprovado (PDF “Matola Quick – Matola sites”): estilo limpo, fundo claro, vermelho como cor de acção, títulos com serifa, cantos arredondados, numeração “01 / 02 / 03”. <b>Todas as divisões (incluindo Logística e Peças) usam o mesmo sistema visual</b> — nada de ícones azuis ou fontes diferentes.</p>
+
+  <h3>3.1 Cores (definidas uma única vez em <code>theme.json</code>)</h3>
+  <table>
+    <tr><th>Nome</th><th>Valor</th><th>Uso</th></tr>
+    <tr><td>Vermelho MQS</td><td><code>#E31E24</code></td><td>Botões, etiquetas, números, links de acção <span class="fill">[A PREENCHER: confirmar código exacto do manual de marca]</span></td></tr>
+    <tr><td>Preto carvão</td><td><code>#1D1D1F</code></td><td>Textos, rodapé, blocos escuros</td></tr>
+    <tr><td>Cinza claro</td><td><code>#F4F2F3</code></td><td>Fundo de secções</td></tr>
+    <tr><td>Branco</td><td><code>#FFFFFF</code></td><td>Cartões, fundo principal</td></tr>
+    <tr><td>Verde WhatsApp</td><td><code>#25D366</code></td><td>Apenas no botão flutuante de WhatsApp</td></tr>
+  </table>
+
+  <h3>3.2 Tipografia</h3>
+  <ul>
+    <li>Títulos e números: sans-serif profissional <b>Plus Jakarta Sans</b> (700–800). Logótipo MQS mantém a serifa <b>Fraunces</b>.</li>
+    <li>Texto e botões: sans-serif legível (ex.: <b>Nunito Sans</b> ou <b>Inter</b>).</li>
+    <li>As fontes são <b>alojadas no próprio servidor</b> (não carregar do Google Fonts) — mais rápido e sem dependência externa.</li>
+    <li>No máximo 2 famílias e 4 pesos no total.</li>
+  </ul>
+
+  <h3>3.3 Componentes visuais reutilizáveis</h3>
+  <table>
+    <tr><th style="width:30%">Componente</th><th>Descrição / inspiração</th></tr>
+    <tr><td>Hero com vídeo ou imagem</td><td>Imagem/vídeo de fundo, título, subtítulo, 2 botões (“Ver soluções” / “Pedir orçamento”).</td></tr>
+    <tr><td>Faixa de números</td><td>Cartões tipo “20+ anos no mercado”, “X projectos”, “24h resposta” (inspiração: Logamax).</td></tr>
+    <tr><td>Cartão de divisão</td><td>Imagem recortada em fundo claro, título, frase, seta. Todas as imagens com o mesmo ângulo e estilo (inspiração: grelha de serviços Emons / Bau Cargo).</td></tr>
+    <tr><td>Bloco “ambiente”</td><td>Imagem grande + número “01” + texto + 4 miniaturas + link “Pedir orçamento nesta linha” (já no rascunho).</td></tr>
+    <tr><td>Grelha de produtos/peças</td><td>Cartões com foto em fundo neutro e etiqueta vermelha com o nome (inspiração: “Component Guide”).</td></tr>
+    <tr><td>Linha de processo</td><td>Passos 1→4 com pontos vermelhos ligados (inspiração: “End-to-End Process”).</td></tr>
+    <tr><td>Logótipos de clientes</td><td>Faixa em cinza, logos a preto/branco.</td></tr>
+    <tr><td>Bloco CTA escuro</td><td>Fundo preto, título + botão vermelho (ex.: “Resposta em 24 horas”).</td></tr>
+    <tr><td>Cartão de destaque</td><td>Imagem, etiqueta de tipo (Promoção / Evento / Acção social), data, título.</td></tr>
+  </table>
+
+  <h3>3.4 Fotografia e imagens</h3>
+  <div class="note">O ponto que mais vende é <b>fotografia real</b>: projectos entregues, loja/showroom, armazém, camiões com a marca MQS, equipa. Remover do rascunho todas as imagens com marca d’água (HOMESTYLER), imagens de terceiros (ex.: “Remodeling Pros NW”, modelos hülsta) e imagens geradas por IA apresentadas como trabalho real. <span class="fill">[A PREENCHER: sessão fotográfica profissional — projectos, loja, frota, equipa]</span></div>
+  <ul>
+    <li>Formatos: WebP/AVIF gerados automaticamente; original guardado em JPG.</li>
+    <li>Proporções fixas: hero 16:9, cartões 4:3, miniaturas 1:1, retrato 3:4.</li>
+    <li>Toda a imagem tem texto alternativo (alt) preenchido.</li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section class="chap">
+  <h2><span class="n">4</span>Mapa do site</h2>
+  <pre>
+/                               Início
+/sobre/                         Sobre nós (história desde 2003, missão, equipa, showroom)
+/solucoes/                      Visão geral das 5 divisões
+  /solucoes/mobiliario-interiores/
+      /cozinhas/  /sala/  /quartos/  /hall-e-aparadores/  /escritorio-em-casa/
+  /solucoes/eletrodomesticos/
+  /solucoes/escritorio-institucional/
+  /solucoes/logistica-transporte/
+  /solucoes/pecas-auto/
+/projectos/                     Portfólio (filtro por divisão)
+  /projectos/{nome-do-projecto}/
+/destaques/                     Promoções, eventos e acção social
+  /destaques/{nome-do-destaque}/
+/catalogo/                      Catálogos em PDF para descarregar
+/fornecedor/                    Empresas, ONGs e Governo: registo de fornecedor / apresentação
+/orcamento/                     Formulário de orçamento (página própria)
+/contacto/                      Contactos, mapa, horário
+/obrigado/                      Página de confirmação após envio do formulário
+/politica-de-privacidade/  /termos-de-uso/  /politica-de-cookies/
+/en/...                         Versão inglesa das mesmas páginas</pre>
+
+  <h3>4.1 Menu principal</h3>
+  <p><b>Início · Sobre · Soluções ▾ · Projectos · Destaques · Catálogo · Contacto</b> · [PT | EN] · botão vermelho <b>“Peça orçamento”</b></p>
+  <p>O submenu “Soluções” mostra as 5 divisões com ícone/imagem pequena (mega-menu simples). Em telemóvel o menu abre em painel lateral e o botão “Peça orçamento” fica sempre visível.</p>
+  <h3>4.2 Rodapé</h3>
+  <p>Logótipo + lema · Links das divisões · Contactos (telefone, email, WhatsApp, morada) · Horário · Ícones Facebook e Instagram · Link “Seja nosso cliente institucional” · Links legais · “© Matola Quick Service, LDA”.</p>
+</section>
+
+<!-- 5 -->
+<section class="chap">
+  <h2><span class="n">5</span>Componentes globais (em todas as páginas)</h2>
+  <table>
+    <tr><th style="width:26%">Componente</th><th>Comportamento</th></tr>
+    <tr><td>Cabeçalho fixo</td><td>Fica no topo ao fazer scroll, com fundo branco translúcido. Logótipo à esquerda, menu, selector PT/EN e botão “Peça orçamento”.</td></tr>
+    <tr><td>Botão WhatsApp flutuante</td><td>Canto inferior direito, verde, sempre visível. Abre <code>https://wa.me/258843113110?text=…</code> com mensagem automática conforme a página (ver 10.3). Número editável no painel.</td></tr>
+    <tr><td>Barra de destaque (opcional)</td><td>Faixa fina no topo para promoção activa (“Promoção de cozinhas até 31/12 →”). Liga/desliga no painel; desaparece sozinha na data de fim.</td></tr>
+    <tr><td>CTA final</td><td>Antes do rodapé de cada página: “Tem um projecto? Peça orçamento — resposta em 24h” + botões Formulário e WhatsApp.</td></tr>
+    <tr><td>Aviso de cookies</td><td>Simples, com “Aceitar” e “Recusar”. Analytics e Pixel só carregam depois de aceitar.</td></tr>
+    <tr><td>Breadcrumbs</td><td>Em páginas internas: Início › Soluções › Cozinhas.</td></tr>
+  </table>
+</section>
+
+<!-- 6 -->
+<section class="chap">
+  <h2><span class="n">6</span>Especificação página a página</h2>
+
+  <h3>6.1 Início</h3>
+  <div class="grid2">
+    <div class="wf">
+      <div class="h">CABEÇALHO · menu · PT/EN · <b style="color:#fff">[Peça orçamento]</b></div>
+      <div class="r"><b>1 HERO</b> — vídeo de fundo (loop, sem som) ou imagem · título · 2 botões</div>
+      <div class="row" style="grid-template-columns:repeat(4,1fr)"><div>Desde 2003</div><div>Projectos</div><div>Clientes</div><div>24h resposta</div></div>
+      <div><b>3 SOLUÇÕES</b> — 5 cartões de divisão</div>
+      <div><b>4 PROJECTOS EM DESTAQUE</b> — 3 a 6 trabalhos reais</div>
+      <div><b>5 VÍDEO INSTITUCIONAL</b> — “Conheça a MQS”</div>
+      <div><b>6 COMO FUNCIONA</b> — 4 passos</div>
+      <div><b>7 DESTAQUES</b> — promoções / eventos / acção social</div>
+      <div><b>8 CLIENTES E PARCEIROS</b> + testemunhos</div>
+      <div><b>9 REDES SOCIAIS</b> — últimas publicações Instagram/Facebook</div>
+      <div><b>10 SHOWROOM</b> — foto da loja + mapa + horário</div>
+      <div class="r"><b>11 ORÇAMENTO</b> — formulário curto + WhatsApp</div>
+      <div class="h">RODAPÉ</div>
+    </div>
+    <div>
+      <h4>1 · Hero</h4>
+      <p>Título proposto: <b>“Soluções completas para a sua casa, empresa e projecto.”</b> Subtítulo: “Mobiliário por medida, eletrodomésticos, logística e peças — desde 2003 em Moçambique.” Botões: “Ver soluções” e “Pedir orçamento”. Pode alternar até 3 slides/vídeos (um por público), sem rodar automaticamente depressa demais (mín. 7 s).</p>
+      <h4>2 · Faixa de confiança</h4>
+      <p>“Desde 2003” · <span class="fill">[A PREENCHER: nº de projectos]</span> · “Governo · ONGs · Mega-projectos” · “Resposta em 24h”. Números editáveis no painel.</p>
+      <h4>3 · Soluções</h4>
+      <p>5 cartões iguais, cada um leva à página da divisão.</p>
+      <h4>4 · Projectos</h4>
+      <p>Mostra automaticamente os projectos marcados “Destacar na página inicial”.</p>
+      <h4>6 · Como funciona</h4>
+      <p>1 Contacto → 2 Visita e medição → 3 Proposta (3D quando aplicável) e preço → 4 Produção, entrega e montagem.</p>
+      <h4>7 · Destaques</h4>
+      <p>3 últimos destaques activos (cap. 8).</p>
+      <h4>8 · Clientes</h4>
+      <p><span class="fill">[A PREENCHER: logótipos de clientes com autorização de uso]</span> <span class="fill">[A PREENCHER: 3 testemunhos com nome e empresa]</span></p>
+    </div>
+  </div>
+
+  <h3>6.2 Sobre nós</h3>
+  <ul>
+    <li>Texto de abertura (do catálogo): “Decoração de interiores: o equilíbrio perfeito…”.</li>
+    <li><b>Linha do tempo</b>: 2003 Início em Maputo (eletrodomésticos, acessórios auto, som) → <span class="fill">[A PREENCHER: anos e marcos — 1.º grande cliente institucional, mudança para a Matola, parceria sul-africana, abertura do showroom, início da logística]</span> → Hoje.</li>
+    <li>Missão, visão e valores: qualidade, confiança, responsabilidade, pontualidade <span class="fill">[A PREENCHER: validar]</span>.</li>
+    <li>Equipa / direcção (fotos opcionais) <span class="fill">[A PREENCHER]</span>.</li>
+    <li>Showroom: foto da fachada, morada, mapa, horário.</li>
+    <li>Documentos da empresa (para clientes institucionais): link para <code>/fornecedor/</code>.</li>
+  </ul>
+
+  <h3>6.3 Modelo de página de divisão (igual para as 5)</h3>
+  <ol>
+    <li><b>Hero</b> da divisão (imagem ou vídeo) + título + botão “Pedir orçamento” já com a divisão seleccionada.</li>
+    <li><b>Introdução</b> curta (2–3 linhas).</li>
+    <li><b>Linhas / serviços</b> em cartões ou blocos “ambiente” (01, 02, 03…).</li>
+    <li><b>Galeria de projectos</b> desta divisão (vem automaticamente do portfólio).</li>
+    <li><b>Vídeo</b> opcional.</li>
+    <li><b>Perguntas frequentes</b> (bloco acordeão).</li>
+    <li><b>CTA</b> + formulário específico da divisão (cap. 7).</li>
+  </ol>
+
+  <h3>6.4 Mobiliário por Medida &amp; Interiores</h3>
+  <p>Sub-páginas com o conteúdo do catálogo InDesign (textos PT/EN já existem):</p>
+  <table>
+    <tr><th style="width:30%">Sub-página</th><th>Conteúdo</th></tr>
+    <tr><td>Cozinhas</td><td>Cozinha em L · Cozinha em U · Cozinha Linear · Cozinha com Ilha · Nichos decorativos e garrafeiras iluminadas · Detalhes e acabamentos (puxadores, gavetas, organizadores) · Eletrodomésticos de encastre</td></tr>
+    <tr><td>Sala</td><td>Painéis de TV, mobiliário, mesas de centro, soluções para living</td></tr>
+    <tr><td>Quartos</td><td>Cabeceiras e toucadores · Roupeiros e closets · Quartos infantis e escritórios de quarto</td></tr>
+    <tr><td>Hall e aparadores</td><td>Espelhos e consolas · Aparadores e buffets</td></tr>
+    <tr><td>Escritório em casa</td><td>Home office</td></tr>
+  </table>
+  <p>Preço indicativo opcional por linha: “a partir de <span class="fill">[A PREENCHER: valor] MZN</span>” — campo que, se ficar vazio, não aparece.</p>
+</section>
+
+<section class="chap">
+  <h3 style="margin-top:0">6.5 Logística &amp; Transporte (conteúdo baseado na carta de apresentação)</h3>
+  <div class="grid2">
+    <div class="wf">
+      <div class="r"><b>HERO</b> — vídeo/foto de camião MQS · “Entregamos de ponta a ponta do país” · [Pedir cotação de transporte] [Registar como fornecedor]</div>
+      <div class="row" style="grid-template-columns:repeat(3,1fr)"><div>Pontualidade</div><div>Segurança</div><div>Acompanhamento</div></div>
+      <div><b>SERVIÇOS</b> — grelha de 10 cartões</div>
+      <div><b>PROCESSO</b> — recolha → transporte → entrega → comprovativo</div>
+      <div><b>APOIO A ORGANIZAÇÕES</b> — documentação operacional</div>
+      <div><b>FROTA</b> — tipos de viatura e capacidade</div>
+      <div><b>CLIENTES / PROJECTOS</b></div>
+      <div class="h"><b style="color:#fff">CTA</b> — “Peça a sua cotação — resposta em 24h”</div>
+      <div class="r"><b>FORMULÁRIO DE COTAÇÃO DE TRANSPORTE</b></div>
+    </div>
+    <div>
+      <h4>Hero</h4>
+      <p>Título: <b>“Logística, transporte e distribuição com pontualidade e segurança.”</b> Subtítulo: “Para empresas, organizações e projectos — entregas pontuais ou mediante contrato.”</p>
+      <h4>Serviços (cartões)</h4>
+      <ul class="small" style="color:var(--dark)">
+        <li>Transporte e entrega de mercadorias</li>
+        <li>Recolha e distribuição de materiais</li>
+        <li>Transporte de equipamentos e bens</li>
+        <li>Entregas entre armazéns, escritórios, lojas e locais de projecto</li>
+        <li>Apoio logístico a projectos e actividades de campo</li>
+        <li>Transporte associado ao fornecimento de bens</li>
+        <li>Distribuição de materiais para diferentes pontos</li>
+        <li>Apoio logístico a eventos e actividades institucionais</li>
+        <li>Transporte pontual ou mediante contrato</li>
+        <li>Coordenação e acompanhamento das entregas</li>
+      </ul>
+    </div>
+  </div>
+  <h4>Compromisso com o cliente (5 ícones)</h4>
+  <p>Pontualidade nos prazos · Segurança na movimentação · Comunicação regular · Flexibilidade operacional · Responsabilidade no acompanhamento.</p>
+  <h4>Apoio a organizações e projectos</h4>
+  <p>“Trabalhamos de acordo com os procedimentos do cliente: guias de entrega, comprovativos de entrega, registos de transporte e outros documentos operacionais.”</p>
+  <h4>Frota e cobertura</h4>
+  <p><span class="fill">[A PREENCHER: nº e tipo de viaturas, capacidade em toneladas, províncias/rotas cobertas, rastreamento GPS sim/não, seguro de carga sim/não]</span></p>
+  <h4>Números</h4>
+  <p><span class="fill">[A PREENCHER: entregas realizadas, km/ano, % entregas no prazo, clientes activos]</span> — só publicar números verdadeiros.</p>
+  <h4>Ligação a /fornecedor/</h4>
+  <p>Bloco “Cadastro de fornecedores”: “Queremos integrar a base de fornecedores da sua organização e participar em cotações e concursos de transporte, logística e distribuição.” Botões: “Pedir reunião de apresentação” e “Descarregar perfil da empresa (PDF)”.</p>
+
+  <h3>6.6 Peças &amp; Acessórios Auto</h3>
+  <ul>
+    <li>Hero: “Temos à sua disposição diversas peças — consulte-nos.”</li>
+    <li>Grelha de categorias (estilo “Component Guide”): Suspensão e amortecedores · Rótulas e direcção · Travões · Filtros · Correias · Rolamentos · Baterias · Óleos e lubrificantes · Iluminação · Acessórios <span class="fill">[A PREENCHER: confirmar categorias]</span>.</li>
+    <li>Cada cartão: foto da peça em fundo neutro, etiqueta vermelha, botão “Pedir esta peça” (abre formulário com categoria escolhida).</li>
+    <li>Marcas de viaturas atendidas e fornecedores (logos) <span class="fill">[A PREENCHER]</span>.</li>
+    <li>3 vantagens: Qualidade verificada · Bom preço · Entrega rápida <span class="fill">[A PREENCHER: validar]</span>.</li>
+  </ul>
+
+  <h3>6.7 Eletrodomésticos e 6.8 Escritório &amp; Institucional</h3>
+  <p>Mesmo modelo 6.3. Eletrodomésticos: grelha por categoria com marcas <span class="fill">[A PREENCHER: marcas representadas]</span>. Escritório &amp; Institucional: mobiliário de escritório e salas de reunião, fornecimento a Governo/ONGs/projectos, materiais industriais e tecnologia via parceiros sul-africanos, link para <code>/fornecedor/</code>.</p>
+
+  <h3>6.9 Projectos (portfólio)</h3>
+  <ul>
+    <li>Grelha com filtro por divisão (botões, sem recarregar a página).</li>
+    <li>Página de projecto: título, divisão, localidade, ano, cliente (opcional), desafio / solução (texto curto), galeria, vídeo opcional, antes/depois opcional, botão “Quero um projecto assim”.</li>
+  </ul>
+
+  <h3>6.10 Catálogo</h3>
+  <p>Lista de catálogos PDF (Mobiliário, Peças, Perfil da empresa…), cada um com capa, título, data e botão “Descarregar”. Opção configurável: pedir nome + WhatsApp antes do download (gera contacto no sistema de pedidos).</p>
+
+  <h3>6.11 Fornecedor / Institucional</h3>
+  <p>Página para departamentos de procurement: apresentação curta, áreas de fornecimento, documentação disponível (alvará, NUIT, certidões — enviados mediante pedido, <b>não publicados</b>), formulário “Pedido de apresentação / registo de fornecedor”.</p>
+
+  <h3>6.12 Contacto</h3>
+  <table>
+    <tr><th>Campo</th><th>Valor</th></tr>
+    <tr><td>Telefone / WhatsApp</td><td>+258 84 311 3110</td></tr>
+    <tr><td>Email</td><td>mqs@matolaquickservice.co.mz</td></tr>
+    <tr><td>Morada</td><td>Av./Rua 05 de Fevereiro, Bairro Matola G / C700, 2253 <span class="fill">[A PREENCHER: confirmar e localização no Google Maps]</span></td></tr>
+    <tr><td>Horário</td><td><span class="fill">[A PREENCHER: dias e horas]</span></td></tr>
+    <tr><td>Facebook / Instagram</td><td><span class="fill">[A PREENCHER: links oficiais]</span></td></tr>
+  </table>
+</section>
+
+<!-- 7 -->
+<section class="chap">
+  <h2><span class="n">7</span>Formulários e processo de pedidos</h2>
+  <p>É o coração comercial do site. Cada pedido tem de: <b>(1)</b> ficar guardado no painel, <b>(2)</b> notificar por email as pessoas certas, <b>(3)</b> confirmar ao cliente, <b>(4)</b> ter um número de referência e um estado, <b>(5)</b> poder ser exportado em relatório.</p>
+
+  <h3>7.1 Formulários</h3>
+  <table>
+    <tr><th style="width:24%">Formulário</th><th>Onde aparece</th><th style="width:44%">Campos específicos</th></tr>
+    <tr><td><b>A. Orçamento geral</b></td><td>/orcamento/, Início, CTA</td><td>Serviço (lista com as 5 divisões) — os campos seguintes mudam conforme a escolha (lógica condicional)</td></tr>
+    <tr><td><b>B. Mobiliário / Interiores</b></td><td>Divisão 1</td><td>Ambiente (Cozinha, Sala, Quarto, Hall, Escritório, Outro) · Medidas aproximadas · Estilo/cor · Orçamento previsto (intervalos) · Pretende visita técnica? · Anexar fotos/planta</td></tr>
+    <tr><td><b>C. Eletrodomésticos / Escritório</b></td><td>Divisões 2 e 3</td><td>Produto(s) · Quantidade · Para empresa? (Nome da empresa, NUIT opcional) · Prazo pretendido</td></tr>
+    <tr><td><b>D. Cotação de transporte</b></td><td>Divisão 4</td><td>Tipo (pontual / contrato) · Origem · Destino · Tipo de carga · Peso/volume aproximado · Data pretendida · Precisa de carga/descarga? · Documentos exigidos (guia, comprovativo…) · Empresa</td></tr>
+    <tr><td><b>E. Pedido de peça</b></td><td>Divisão 5</td><td>Marca · Modelo · Ano · Categoria da peça · Descrição / referência · Foto da peça (opcional) · Nº de chassis (opcional)</td></tr>
+    <tr><td><b>F. Fornecedor / Institucional</b></td><td>/fornecedor/</td><td>Organização · Departamento · Cargo · Área de interesse · Pedido (reunião, documentação, cotação) · Prazo</td></tr>
+    <tr><td><b>G. Download de catálogo</b></td><td>/catalogo/</td><td>Nome · WhatsApp · Catálogo escolhido</td></tr>
+  </table>
+  <p><b>Campos comuns a todos:</b> Nome* · Telefone/WhatsApp* · Email · Localidade/Província · Descrição do pedido* · Como nos conheceu? · Consentimento de privacidade* (caixa obrigatória). (* = obrigatório)</p>
+  <p class="small">Anexos: só JPG, PNG, PDF; máx. 5 ficheiros, 10 MB no total; guardados fora da pasta pública ou com nomes aleatórios.</p>
+
+  <h3>7.2 Encaminhamento de notificações (editável no painel)</h3>
+  <p>A lista de emails de cada divisão é definida numa página de definições — <b>pode ter um ou vários emails</b>, separados por vírgula. Mudar emails não exige desenvolvedor.</p>
+  <table>
+    <tr><th>Divisão / formulário</th><th>Emails que recebem</th></tr>
+    <tr><td>Mobiliário &amp; Interiores</td><td><span class="fill">[A PREENCHER: ex. interiores@…, mqs@…]</span></td></tr>
+    <tr><td>Eletrodomésticos</td><td><span class="fill">[A PREENCHER]</span></td></tr>
+    <tr><td>Escritório &amp; Institucional</td><td><span class="fill">[A PREENCHER]</span></td></tr>
+    <tr><td>Logística &amp; Transporte</td><td><span class="fill">[A PREENCHER: ex. logistica@…]</span></td></tr>
+    <tr><td>Peças Auto</td><td><span class="fill">[A PREENCHER: ex. pecas@…]</span></td></tr>
+    <tr><td>Fornecedor / Institucional</td><td><span class="fill">[A PREENCHER: ex. comercial@…]</span></td></tr>
+    <tr><td>Cópia de todos os pedidos (gestão)</td><td>mqs@matolaquickservice.co.mz <span class="fill">[A PREENCHER: confirmar]</span></td></tr>
+  </table>
+
+  <h3>7.3 Número de referência e estados</h3>
+  <p>Cada pedido recebe uma referência única e legível: <code>MQS-LOG-2026-0042</code> (prefixos: INT, ELE, ESC, LOG, PEC, FOR, CAT). A referência aparece no email interno, no email ao cliente e na página “Obrigado”.</p>
+  <table>
+    <tr><th>Estado</th><th>Significado</th></tr>
+    <tr><td><span class="tag r">Novo</span></td><td>Acabou de chegar</td></tr>
+    <tr><td><span class="tag">Em contacto</span></td><td>Alguém da equipa já respondeu</td></tr>
+    <tr><td><span class="tag">Visita / análise</span></td><td>Visita técnica marcada ou pedido em estudo</td></tr>
+    <tr><td><span class="tag">Proposta enviada</span></td><td>Orçamento entregue ao cliente</td></tr>
+    <tr><td><span class="tag" style="background:#1E8E3E">Ganho</span></td><td>Cliente aceitou (valor opcional)</td></tr>
+    <tr><td><span class="tag" style="background:#888">Perdido / arquivado</span></td><td>Com motivo (preço, prazo, sem resposta…)</td></tr>
+  </table>
+  <p>Cada pedido tem ainda: responsável (utilizador), notas internas com data, valor da proposta (MZN) e data da última acção. A equipa altera o estado no painel com 1 clique.</p>
+
+  <h3>7.4 Fluxo</h3>
+  <pre>Cliente envia formulário
+   → validação + anti-spam (sem CAPTCHA chato: Cloudflare Turnstile + campo-isca)
+   → pedido gravado na base de dados com referência e estado "Novo"
+   → email interno para a lista da divisão (assunto: [MQS-LOG-2026-0042] Novo pedido – Transporte – Nome)
+   → email automático ao cliente ("Recebemos o seu pedido… responderemos em 24h úteis… ref.")
+   → página /obrigado/ com referência + botão "Falar já no WhatsApp"
+   → equipa trata o pedido e actualiza o estado no painel</pre>
+
+  <h3>7.5 Envio de email fiável</h3>
+  <ul>
+    <li><span class="must">OBRIGATÓRIO</span> Enviar por SMTP autenticado (ou serviço transaccional: Brevo, Mailgun, Amazon SES) a partir de <code>noreply@matolaquickservice.co.mz</code>, com <b>SPF, DKIM e DMARC</b> configurados no DNS.</li>
+    <li>Registo (log) de todos os emails enviados, para saber se um aviso falhou.</li>
+    <li>Se o email falhar, o pedido continua guardado no painel (nunca se perde um cliente).</li>
+  </ul>
+</section>
+
+<!-- 8 -->
+<section class="chap">
+  <h2><span class="n">8</span>Destaques: eventos, promoções e acção social</h2>
+  <p>Não é um “blog” genérico: é uma secção <b>Destaques</b> (tipo de conteúdo próprio) com campos fixos, fácil de publicar.</p>
+  <table>
+    <tr><th style="width:28%">Campo</th><th>Descrição</th></tr>
+    <tr><td>Tipo</td><td>Promoção · Evento · Acção social · Novidade / Notícia</td></tr>
+    <tr><td>Título, imagem de capa, texto</td><td>Editor de blocos normal</td></tr>
+    <tr><td>Galeria e vídeo</td><td>Opcionais</td></tr>
+    <tr><td>Data do evento</td><td>Para eventos</td></tr>
+    <tr><td>Válido de / até</td><td>Para promoções: depois da data “até” deixa de aparecer na página inicial e fica marcado “Terminada”.</td></tr>
+    <tr><td>Divisão relacionada</td><td>Liga a promoção à divisão certa e ao formulário certo</td></tr>
+    <tr><td>Destacar</td><td>Sim/Não — aparece na página inicial e/ou na barra de topo</td></tr>
+    <tr><td>Botão de acção</td><td>Texto + link (ex.: “Aproveitar promoção” → formulário com a divisão)</td></tr>
+  </table>
+  <p>Página <code>/destaques/</code>: grelha com filtro por tipo. Cada destaque tem botões de partilha (Facebook, WhatsApp, copiar link) e imagem correcta ao partilhar (Open Graph).</p>
+</section>
+
+<!-- 9 -->
+<section class="chap">
+  <h2><span class="n">9</span>Vídeo</h2>
+  <table>
+    <tr><th style="width:26%">Onde</th><th>Como</th></tr>
+    <tr><td>Hero (Início e divisões)</td><td>Vídeo curto <b>alojado no site</b>: MP4 (H.264) + WebM, 10–20 s, sem som, em loop, máx. <b>6 MB</b>, 1920×1080. Imagem “poster” obrigatória (aparece enquanto carrega). Em telemóvel com poupança de dados ou “reduzir movimento”, mostra só a imagem. Texto sempre legível (camada escura por cima).</td></tr>
+    <tr><td>Secções de apresentação</td><td>Vídeos longos (institucional, projecto, evento) via <b>YouTube</b> (modo privacidade <code>youtube-nocookie.com</code>) ou Vimeo. Carregamento “lite”: mostra miniatura e só carrega o leitor ao clicar.</td></tr>
+    <tr><td>Bloco “Vídeo + texto”</td><td>Padrão reutilizável: vídeo de um lado, título/texto/botão do outro.</td></tr>
+    <tr><td>Projectos e Destaques</td><td>Campo de vídeo opcional.</td></tr>
+  </table>
+  <p>Trocar um vídeo = carregar o ficheiro (ou colar o link do YouTube) no campo e guardar. Guia de exportação (formato, tamanho) incluído no manual da empresa. <span class="fill">[A PREENCHER: vídeos institucionais, frota, projectos]</span></p>
+</section>
+
+<!-- 10 -->
+<section class="chap">
+  <h2><span class="n">10</span>Facebook, Instagram e WhatsApp</h2>
+  <h3>10.1 Ligação directa às redes</h3>
+  <ul>
+    <li>Ícones no cabeçalho (desktop) e rodapé; links editáveis no painel.</li>
+    <li>Secção “Siga-nos” na página inicial com as últimas 6–8 publicações do Instagram (actualização automática). Recomendado: plugin oficial leve ou ligação via API Meta; se a API falhar, a secção esconde-se sem partir a página.</li>
+    <li>Opcional: caixa da página do Facebook na página Destaques.</li>
+    <li>Open Graph e imagem de partilha por página, para que links partilhados no Facebook/WhatsApp apareçam com foto e título correctos.</li>
+    <li>Meta Pixel (após consentimento) para campanhas pagas no Facebook/Instagram, com eventos: <code>Lead</code> (formulário enviado) e <code>Contact</code> (clique WhatsApp).</li>
+  </ul>
+  <h3>10.2 Botão WhatsApp flutuante</h3>
+  <ul>
+    <li>Sempre visível, canto inferior direito, não tapa o botão de envio dos formulários em telemóvel.</li>
+    <li>Número configurável; opção de números diferentes por divisão <span class="fill">[A PREENCHER: números por divisão, se existirem]</span>.</li>
+    <li>Horário: fora do horário mostra “Deixe mensagem — respondemos no próximo dia útil”.</li>
+  </ul>
+  <h3>10.3 Mensagens automáticas por página (editáveis)</h3>
+  <table>
+    <tr><th>Página</th><th>Mensagem pré-preenchida</th></tr>
+    <tr><td>Geral</td><td>Olá MQS, vi o vosso site e gostaria de mais informações.</td></tr>
+    <tr><td>Cozinhas</td><td>Olá MQS, gostaria de um orçamento para uma cozinha.</td></tr>
+    <tr><td>Logística</td><td>Olá MQS, preciso de uma cotação de transporte.</td></tr>
+    <tr><td>Peças auto</td><td>Olá MQS, procuro uma peça para a minha viatura (marca/modelo/ano): </td></tr>
+    <tr><td>Destaque</td><td>Olá MQS, vi a promoção "{título}" no site.</td></tr>
+  </table>
+  <p>Recomendado: usar <b>WhatsApp Business</b> com catálogo, respostas rápidas e etiquetas (Novo, Proposta, Ganho) para acompanhar o mesmo processo do site.</p>
+</section>
+
+<!-- 11 -->
+<section class="chap">
+  <h2><span class="n">11</span>Arquitectura técnica</h2>
+  <h3>11.1 Escolha da tecnologia e porquê</h3>
+  <table>
+    <tr><th style="width:26%">Camada</th><th>Escolha</th><th style="width:38%">Porquê</th></tr>
+    <tr><td>Gestor de conteúdos</td><td><b>WordPress</b> (versão estável mais recente), editor de blocos nativo</td><td>~40% da web, 20+ anos de vida, muitos técnicos em Moçambique, painel conhecido.</td></tr>
+    <tr><td>Tema</td><td><b>Tema próprio “mqs”</b> do tipo <i>block theme</i>, com <code>theme.json</code>, templates e patterns</td><td>Leve, sem dependências, estilo controlado num só ficheiro.</td></tr>
+    <tr><td>Funcionalidades</td><td><b>Plugin próprio “mqs-core”</b>: tipos de conteúdo, campos, definições, WhatsApp, referências</td><td>Se mudar de tema, o conteúdo e funções continuam.</td></tr>
+    <tr><td>Servidor</td><td>PHP 8.2+ (ou o mais recente suportado), MySQL 8 / MariaDB 10.6+, HTTPS</td><td>Padrão de qualquer alojamento.</td></tr>
+    <tr><td>Front-end</td><td>HTML + CSS + JavaScript simples (sem jQuery novo, sem frameworks)</td><td>Dura décadas sem actualizações de dependências.</td></tr>
+  </table>
+
+  <h3>11.2 Tipos de conteúdo (registados no mqs-core)</h3>
+  <table>
+    <tr><th>Tipo</th><th>Campos principais</th></tr>
+    <tr><td><code>mqs_projecto</code> Projectos</td><td>Divisão (taxonomia), localidade, ano, cliente, desafio, solução, galeria, vídeo, antes/depois, destacar na inicial</td></tr>
+    <tr><td><code>mqs_destaque</code> Destaques</td><td>Tipo (taxonomia), datas, validade, divisão, destacar, botão de acção, galeria, vídeo</td></tr>
+    <tr><td><code>mqs_produto</code> Produtos/linhas (opcional)</td><td>Divisão, categoria, foto, descrição curta, preço indicativo, “pedir orçamento”</td></tr>
+    <tr><td><code>mqs_testemunho</code></td><td>Nome, empresa, texto, foto, divisão</td></tr>
+    <tr><td><code>mqs_cliente</code> Clientes/parceiros</td><td>Nome, logótipo, link, autorização de uso (sim/não)</td></tr>
+    <tr><td>Taxonomia <code>mqs_divisao</code></td><td>Partilhada por todos: Interiores, Eletrodomésticos, Escritório, Logística, Peças</td></tr>
+  </table>
+  <p>Campos: usar campos nativos (<code>register_post_meta</code> + painel de blocos) ou <b>ACF</b> (versão gratuita) — escolher um e manter. Os campos de ACF devem ser exportados para código (<code>acf-json</code>) e versionados no Git.</p>
+
+  <h3>11.3 Página de definições “MQS — Definições”</h3>
+  <p>Um único ecrã no painel com: telefone, WhatsApp e mensagens por página, emails de notificação por divisão, morada e horário, links das redes sociais, números da faixa de confiança, barra de promoção (liga/desliga), IDs do Google Analytics e Meta Pixel.</p>
+
+  <h3>11.4 Plugins aprovados (máximo 10)</h3>
+  <table>
+    <tr><th style="width:28%">Função</th><th>Opção aprovada</th></tr>
+    <tr><td>Formulários + gestão de pedidos</td><td><b>Fluent Forms</b> ou <b>Gravity Forms</b> (com gravação de entradas, lógica condicional, encaminhamento de email, exportação CSV) — ou implementação própria no mqs-core usando um tipo de conteúdo “Pedidos”. Licença em nome da MQS.</td></tr>
+    <tr><td>Envio de email</td><td>WP Mail SMTP (ou FluentSMTP)</td></tr>
+    <tr><td>Idiomas PT/EN</td><td>Polylang</td></tr>
+    <tr><td>SEO</td><td>Yoast SEO ou Rank Math (só um)</td></tr>
+    <tr><td>Campos</td><td>ACF (gratuito) — se não usar campos nativos</td></tr>
+    <tr><td>Cópias de segurança</td><td>UpdraftPlus (para armazenamento externo) — além do backup do alojamento</td></tr>
+    <tr><td>Segurança</td><td>Wordfence ou Solid Security (só um) + Cloudflare</td></tr>
+    <tr><td>Cache</td><td>A do alojamento (LiteSpeed Cache, etc.) — só uma</td></tr>
+    <tr><td>Anti-spam</td><td>Cloudflare Turnstile (integrado no formulário)</td></tr>
+    <tr><td>Cookies</td><td>Complianz ou equivalente leve</td></tr>
+  </table>
+
+  <h3>11.5 Estrutura do repositório Git</h3>
+  <pre>mqs-website/
+├── README.md                 ← como instalar, actualizar e publicar (passo a passo)
+├── CHANGELOG.md              ← registo de todas as alterações com data
+├── docs/
+│   ├── manual-da-empresa.pdf ← guia para a equipa MQS (com capturas de ecrã)
+│   ├── manual-tecnico.md     ← guia para futuros desenvolvedores
+│   └── contas-e-acessos.md   ← lista de serviços (SEM palavras-passe)
+├── wp-content/
+│   ├── themes/mqs/           ← tema próprio (theme.json, templates, parts, patterns, assets)
+│   ├── plugins/mqs-core/     ← plugin próprio (CPTs, taxonomias, definições, WhatsApp)
+│   └── mu-plugins/           ← (opcional) regras de segurança simples
+├── config/
+│   └── plugins.txt           ← lista e versões dos plugins de terceiros
+└── .gitignore                ← exclui uploads, wp-config.php, cache</pre>
+  <p>Ambientes: <b>Produção</b> (site real) e <b>Staging</b> (cópia de teste, ex. <code>staging.matolaquickservice.co.mz</code>, protegida por palavra-passe). Nenhuma alteração de código vai directa para produção sem passar por staging.</p>
+</section>
+
+<!-- 12 -->
+<section class="chap">
+  <h2><span class="n">12</span>Gestão de conteúdos pela empresa</h2>
+  <h3>12.1 Utilizadores e permissões</h3>
+  <table>
+    <tr><th style="width:22%">Papel</th><th>Quem</th><th>Pode</th></tr>
+    <tr><td>Administrador</td><td>Direcção MQS (1–2 pessoas) + desenvolvedor (temporário)</td><td>Tudo, incluindo plugins e utilizadores</td></tr>
+    <tr><td>Editor</td><td>Marketing / comunicação</td><td>Páginas, projectos, destaques, imagens, vídeos, definições MQS</td></tr>
+    <tr><td>Comercial (papel próprio)</td><td>Equipa de vendas por divisão</td><td>Ver e actualizar pedidos, exportar relatórios; não altera o design</td></tr>
+  </table>
+  <p><span class="fill">[A PREENCHER: nomes e emails de cada utilizador]</span> — cada pessoa tem o seu próprio login (nunca partilhar contas).</p>
+
+  <h3>12.2 Tarefas que a equipa deve conseguir fazer sozinha</h3>
+  <div class="grid2">
+    <div class="card"><b>Conteúdo</b><ul class="small" style="color:var(--dark)"><li>Editar textos e imagens de qualquer página</li><li>Adicionar projecto ao portfólio</li><li>Publicar promoção / evento / acção social</li><li>Trocar vídeo e imagem do hero</li><li>Carregar novo catálogo PDF</li><li>Adicionar logótipo de cliente ou testemunho</li></ul></div>
+    <div class="card"><b>Gestão</b><ul class="small" style="color:var(--dark)"><li>Mudar emails de notificação e número de WhatsApp</li><li>Ligar/desligar barra de promoção</li><li>Actualizar estado de pedidos</li><li>Exportar pedidos para Excel (CSV)</li><li>Ver relatório mensal de visitas e pedidos</li><li>Adicionar nova página usando os padrões</li></ul></div>
+  </div>
+  <p>Os <b>padrões de bloco</b> (patterns) a entregar no mínimo: Hero com vídeo · Hero com imagem · Faixa de números · Grelha de cartões · Bloco ambiente 01/02 · Vídeo + texto · Linha de processo · Logótipos · Testemunhos · FAQ · CTA escuro · Formulário · Galeria.</p>
+  <p>O design dos padrões é bloqueado (cores, fontes, espaçamentos vêm do tema) para que o utilizador não “estrague” o aspecto ao editar.</p>
+</section>
+
+<!-- 13 -->
+<section class="chap">
+  <h2><span class="n">13</span>Segurança</h2>
+  <table>
+    <tr><th style="width:5%">#</th><th>Requisito</th></tr>
+    <tr><td>1</td><td><span class="must">OBRIGATÓRIO</span> HTTPS em todo o site (certificado automático) e redireccionamento de http para https.</td></tr>
+    <tr><td>2</td><td>Autenticação de dois factores (2FA) para todos os administradores e editores.</td></tr>
+    <tr><td>3</td><td>Palavras-passe fortes; nenhum utilizador chamado “admin”; limite de tentativas de login.</td></tr>
+    <tr><td>4</td><td>Cloudflare (plano gratuito) à frente do site: firewall, protecção DDoS, cache.</td></tr>
+    <tr><td>5</td><td>Edição de ficheiros pelo painel desactivada (<code>DISALLOW_FILE_EDIT</code>); XML-RPC desactivado.</td></tr>
+    <tr><td>6</td><td>Actualizações de segurança automáticas do WordPress; plugins actualizados mensalmente após teste em staging.</td></tr>
+    <tr><td>7</td><td>Formulários: validação no servidor, sanitização de todos os campos, protecção CSRF (nonce), anti-spam, limites de anexos.</td></tr>
+    <tr><td>8</td><td>Cabeçalhos de segurança: HSTS, X-Content-Type-Options, X-Frame-Options/CSP básica, Referrer-Policy.</td></tr>
+    <tr><td>9</td><td>Dados pessoais dos pedidos acessíveis só a utilizadores autorizados; eliminação de pedidos com mais de <span class="fill">[A PREENCHER: ex. 3 anos]</span>.</td></tr>
+    <tr><td>10</td><td>Nenhum plugin “nulled”/pirata. Só plugins do repositório oficial ou com licença em nome da MQS.</td></tr>
+    <tr><td>11</td><td>Monitorização de disponibilidade (ex. UptimeRobot gratuito) com alerta por email à MQS.</td></tr>
+    <tr><td>12</td><td>Política de privacidade de acordo com a legislação moçambicana aplicável à protecção de dados <span class="fill">[A PREENCHER: validar com jurista]</span>.</td></tr>
+  </table>
+</section>
+
+<!-- 14 -->
+<section class="chap">
+  <h2><span class="n">14</span>Desempenho, SEO, idiomas e acessibilidade</h2>
+  <h3>14.1 Desempenho (muitos visitantes usam dados móveis)</h3>
+  <ul>
+    <li>Metas: <b>Google PageSpeed ≥ 85 em telemóvel</b>, página inicial &lt; 1,5 MB sem contar o vídeo, LCP &lt; 2,5 s em 4G.</li>
+    <li>Imagens redimensionadas automaticamente, WebP, carregamento diferido (lazy) abaixo da dobra.</li>
+    <li>Sem bibliotecas desnecessárias; CSS e JS só onde são usados.</li>
+  </ul>
+  <h3>14.2 SEO</h3>
+  <ul>
+    <li>Títulos e descrições editáveis por página; URLs legíveis em português.</li>
+    <li>Dados estruturados <code>LocalBusiness</code>/<code>Organization</code> (nome, morada, telefone, horário, redes).</li>
+    <li>Sitemap XML e registo no Google Search Console (conta da MQS).</li>
+    <li><b>Google Business Profile</b> da MQS criado/actualizado com o mesmo nome, morada e telefone do site.</li>
+    <li>Palavras-chave alvo: cozinhas por medida Matola/Maputo, mobiliário de escritório Maputo, transporte de mercadorias Moçambique, peças auto Matola <span class="fill">[A PREENCHER: validar]</span>.</li>
+  </ul>
+  <h3>14.3 Idiomas</h3>
+  <p>Português (principal) e Inglês. Mesma estrutura nas duas línguas; selector PT/EN no cabeçalho. Os textos EN do catálogo já existem e devem ser reutilizados.</p>
+  <h3>14.4 Acessibilidade</h3>
+  <p>Contraste suficiente (WCAG AA), navegação por teclado, textos alternativos, etiquetas nos campos de formulário, tamanho mínimo de toque de 44 px em telemóvel.</p>
+  <h3>14.5 Compatibilidade</h3>
+  <p>Últimas 2 versões de Chrome, Safari, Firefox, Edge, Samsung Internet; ecrãs de 360 px a 1920 px.</p>
+</section>
+
+<!-- 15 -->
+<section class="chap">
+  <h2><span class="n">15</span>Analítica e relatórios</h2>
+  <h3>15.1 Medição</h3>
+  <ul>
+    <li><b>Google Analytics 4</b> (conta MQS) com eventos: <code>generate_lead</code> (formulário enviado, com divisão), <code>whatsapp_click</code>, <code>phone_click</code>, <code>catalog_download</code>, <code>video_play</code>.</li>
+    <li><b>Meta Pixel</b> com <code>Lead</code> e <code>Contact</code>.</li>
+    <li>Parâmetros UTM nas campanhas para saber de onde vem cada pedido; o formulário guarda a origem (Google, Facebook, Instagram, directo) em campo oculto.</li>
+  </ul>
+  <h3>15.2 Relatórios para a direcção</h3>
+  <table>
+    <tr><th>Relatório</th><th>Onde / como</th><th>Frequência</th></tr>
+    <tr><td>Pedidos por divisão, estado e origem</td><td>Painel WordPress (ecrã “Pedidos”) + exportação CSV/Excel com filtros por data</td><td>Sempre disponível</td></tr>
+    <tr><td>Taxa de conversão (pedidos ganhos / total)</td><td>Resumo no topo do ecrã de pedidos</td><td>Mensal</td></tr>
+    <tr><td>Visitas, páginas mais vistas, cliques WhatsApp</td><td>Painel Looker Studio (gratuito) ligado ao GA4 — entregue pronto</td><td>Mensal, envio automático por email</td></tr>
+    <tr><td>Resumo semanal de pedidos</td><td>Email automático à direcção (nº de novos pedidos por divisão, pendentes há mais de 48h)</td><td>Semanal</td></tr>
+  </table>
+</section>
+
+<!-- 16 -->
+<section class="chap">
+  <h2><span class="n">16</span>Alojamento, domínio, email e cópias de segurança</h2>
+  <table>
+    <tr><th style="width:26%">Item</th><th>Requisito</th></tr>
+    <tr><td>Domínio</td><td><code>matolaquickservice.co.mz</code> registado em nome da MQS, renovação automática, contacto técnico = email da MQS.</td></tr>
+    <tr><td>Alojamento</td><td>WordPress gerido ou VPS gerido com: SSD/NVMe, PHP actual, backups diários, SSL, staging, suporte. Preferência por servidor com boa latência para Moçambique (ex.: datacenter na África do Sul) <span class="fill">[A PREENCHER: fornecedor escolhido e orçamento anual]</span>.</td></tr>
+    <tr><td>DNS</td><td>Gerido no Cloudflare (conta MQS).</td></tr>
+    <tr><td>Email</td><td>Caixas profissionais (Google Workspace, Microsoft 365 ou do alojamento) para cada divisão; SPF/DKIM/DMARC.</td></tr>
+    <tr><td>Backups</td><td>Regra 3-2-1: diário no alojamento (30 dias) + semanal externo (Google Drive/Dropbox da MQS, 12 semanas) + cópia mensal guardada pela MQS. <b>Teste de restauro</b> obrigatório na entrega e a cada 6 meses.</td></tr>
+  </table>
+</section>
+
+<!-- 17 -->
+<section class="chap">
+  <h2><span class="n">17</span>Plano de trabalho passo a passo</h2>
+  <table>
+    <tr><th style="width:6%">Fase</th><th style="width:24%">Tarefa</th><th>Detalhe</th><th style="width:22%">Entrega / aprovação</th></tr>
+    <tr><td>1</td><td>Arranque</td><td>Reunião, recolha de conteúdos, criação das contas em nome da MQS (alojamento, domínio, Cloudflare, Google, Git, cofre de senhas)</td><td>Lista de contas criadas</td></tr>
+    <tr><td>2</td><td>Design</td><td>Maquetas (Figma) de: Início, Divisão, Logística, Peças, Projecto, Destaques, Formulário, Contacto — desktop e telemóvel. Guia de estilo (cores, fontes, componentes)</td><td>Aprovação escrita da MQS</td></tr>
+    <tr><td>3</td><td>Base técnica</td><td>Alojamento, staging, WordPress, tema “mqs”, plugin “mqs-core”, Git, segurança base</td><td>Staging online</td></tr>
+    <tr><td>4</td><td>Componentes</td><td>theme.json, templates, padrões de bloco, cabeçalho, rodapé, WhatsApp flutuante, vídeo</td><td>Demonstração</td></tr>
+    <tr><td>5</td><td>Conteúdo e tipos</td><td>Projectos, Destaques, Clientes, Testemunhos, Definições MQS</td><td>Demonstração no painel</td></tr>
+    <tr><td>6</td><td>Formulários</td><td>7 formulários, lógica condicional, referências, estados, encaminhamento de emails, SMTP, testes de envio</td><td>Teste com emails reais da MQS</td></tr>
+    <tr><td>7</td><td>Integrações</td><td>Instagram/Facebook, GA4, Pixel, Search Console, Google Business, cookies, Looker Studio</td><td>Eventos a funcionar</td></tr>
+    <tr><td>8</td><td>Inserção de conteúdo</td><td>Textos PT/EN, fotos, vídeos, catálogos; preencher os pontos <span class="fill">[A PREENCHER]</span></td><td>Revisão da MQS</td></tr>
+    <tr><td>9</td><td>Testes</td><td>Lista do capítulo 18, velocidade, segurança, telemóveis, navegadores, restauro de backup</td><td>Relatório de testes</td></tr>
+    <tr><td>10</td><td>Formação</td><td>2 sessões (editores e comerciais) gravadas em vídeo</td><td>Vídeos + manual</td></tr>
+    <tr><td>11</td><td>Lançamento</td><td>Publicação, redireccionamentos, verificação final, monitorização</td><td>Site no ar</td></tr>
+    <tr><td>12</td><td>Garantia</td><td>90 dias de correcção de erros sem custo</td><td>—</td></tr>
+  </table>
+  <p>Prazo total estimado: <span class="fill">[A PREENCHER: a propor pelo desenvolvedor]</span> · Orçamento: <span class="fill">[A PREENCHER: a propor pelo desenvolvedor, separado por fase]</span></p>
+</section>
+
+<!-- 18 -->
+<section class="chap">
+  <h2><span class="n">18</span>Entregáveis e critérios de aceitação</h2>
+  <h3>18.1 Entregáveis</h3>
+  <ol>
+    <li>Site em produção + staging.</li>
+    <li>Repositório Git completo (tema, mqs-core, configurações) transferido para a conta MQS.</li>
+    <li>Ficheiros de design (Figma) editáveis.</li>
+    <li><b>Manual da empresa</b> (PDF com capturas de ecrã): como editar cada tipo de conteúdo, gerir pedidos, exportar relatórios, trocar vídeos, mudar emails.</li>
+    <li><b>Manual técnico</b>: instalação, arquitectura, onde está cada coisa, como actualizar, como restaurar backup, como adicionar uma nova divisão/formulário.</li>
+    <li>Lista de contas, serviços, licenças e datas de renovação (sem senhas; senhas no cofre).</li>
+    <li>Vídeos de formação.</li>
+    <li>Backup completo inicial (ficheiros + base de dados) entregue à MQS.</li>
+  </ol>
+
+  <h3>18.2 Lista de verificação de aceitação</h3>
+  <table>
+    <tr><th style="width:6%">✓</th><th>Teste</th></tr>
+    <tr><td>☐</td><td>Todas as páginas do mapa do site existem em PT e EN.</td></tr>
+    <tr><td>☐</td><td>Cada um dos 7 formulários envia, grava no painel, gera referência e notifica <b>todos</b> os emails configurados.</td></tr>
+    <tr><td>☐</td><td>Alterar um email de notificação no painel muda o destino sem tocar em código.</td></tr>
+    <tr><td>☐</td><td>O cliente recebe o email automático e vê a referência na página Obrigado.</td></tr>
+    <tr><td>☐</td><td>Os emails não caem no spam (Gmail e Outlook).</td></tr>
+    <tr><td>☐</td><td>Exportação CSV de pedidos filtrada por data e divisão funciona.</td></tr>
+    <tr><td>☐</td><td>Botão WhatsApp abre a conversa com a mensagem certa em cada página (telemóvel e computador).</td></tr>
+    <tr><td>☐</td><td>Uma promoção com data de fim desaparece sozinha da página inicial.</td></tr>
+    <tr><td>☐</td><td>Vídeo do hero carrega com poster, não tem som e é trocável no painel.</td></tr>
+    <tr><td>☐</td><td>Feed do Instagram aparece; se falhar, a página não parte.</td></tr>
+    <tr><td>☐</td><td>PageSpeed telemóvel ≥ 85 nas páginas principais.</td></tr>
+    <tr><td>☐</td><td>2FA activo; login protegido; HTTPS em todas as páginas.</td></tr>
+    <tr><td>☐</td><td>Backup restaurado com sucesso num ambiente de teste.</td></tr>
+    <tr><td>☐</td><td>Um funcionário da MQS, sozinho, publica um destaque e um projecto em menos de 10 minutos.</td></tr>
+    <tr><td>☐</td><td>Nenhuma imagem de terceiros sem licença; nenhuma marca d’água.</td></tr>
+    <tr><td>☐</td><td>Repositório Git, manuais e acessos entregues e confirmados pela MQS.</td></tr>
+  </table>
+</section>
+
+<!-- 19 -->
+<section class="chap">
+  <h2><span class="n">19</span>Manutenção a longo prazo (20 anos)</h2>
+  <p>Um site dura 20 anos quando é <b>simples, documentado e mantido regularmente</b> — não quando é “perfeito” no lançamento.</p>
+  <table>
+    <tr><th style="width:22%">Frequência</th><th>Tarefa</th></tr>
+    <tr><td>Semanal</td><td>Ver pedidos pendentes; verificar alertas de disponibilidade e segurança.</td></tr>
+    <tr><td>Mensal</td><td>Actualizar plugins/WordPress (testar em staging); ler relatório de visitas e pedidos; publicar pelo menos 1 destaque e 1 projecto.</td></tr>
+    <tr><td>Semestral</td><td>Teste de restauro de backup; rever utilizadores e remover quem saiu da empresa; rever velocidade.</td></tr>
+    <tr><td>Anual</td><td>Renovar domínio, alojamento e licenças; rever textos, números e fotos; rever política de privacidade.</td></tr>
+    <tr><td>A cada 3–5 anos</td><td>Revisão visual (novo tema por cima do mesmo conteúdo — possível porque as funções estão no mqs-core e o design no tema).</td></tr>
+  </table>
+  <h3>Regras para desenvolvimentos futuros</h3>
+  <ul>
+    <li>Nova divisão = novo termo na taxonomia <code>mqs_divisao</code> + nova página com o modelo 6.3 + nova linha de emails nas definições. Sem reconstruir nada.</li>
+    <li>Toda a alteração regista-se no <code>CHANGELOG.md</code> e passa por staging.</li>
+    <li>Se um dia for preciso área de cliente, acompanhamento de cargas ou loja online, faz-se como <b>módulo separado</b> (plugin próprio), sem misturar com o tema.</li>
+    <li>Contrato de manutenção opcional: <span class="fill">[A PREENCHER: horas/mês e valor]</span>.</li>
+  </ul>
+</section>
+
+<!-- 20 -->
+<section class="chap">
+  <h2><span class="n">20</span>Lista de conteúdos a preencher pela MQS</h2>
+  <p>Tudo o que está marcado <span class="fill">[A PREENCHER]</span> no documento, reunido numa lista para a MQS entregar ao desenvolvedor.</p>
+  <table>
+    <tr><th style="width:6%">☐</th><th style="width:26%">Item</th><th>Detalhe</th></tr>
+    <tr><td>☐</td><td>Marca</td><td>Logótipo em vetor (SVG/AI/PDF), código exacto das cores, manual de marca se existir</td></tr>
+    <tr><td>☐</td><td>Fotografias</td><td>Projectos entregues (mín. 12), loja/showroom, armazém, frota, equipa, peças em fundo neutro</td></tr>
+    <tr><td>☐</td><td>Vídeos</td><td>Hero (10–20 s), institucional, frota/logística, projectos, eventos</td></tr>
+    <tr><td>☐</td><td>História</td><td>Marcos com ano para a linha do tempo; missão, visão, valores</td></tr>
+    <tr><td>☐</td><td>Números</td><td>Nº de projectos, clientes, entregas, % no prazo (só números verdadeiros)</td></tr>
+    <tr><td>☐</td><td>Clientes</td><td>Logótipos com autorização de uso; 3+ testemunhos com nome/empresa</td></tr>
+    <tr><td>☐</td><td>Logística</td><td>Frota (tipos, capacidade), rotas/províncias, GPS, seguro de carga</td></tr>
+    <tr><td>☐</td><td>Peças auto</td><td>Categorias, marcas de viaturas e fornecedores</td></tr>
+    <tr><td>☐</td><td>Eletrodomésticos</td><td>Categorias e marcas representadas</td></tr>
+    <tr><td>☐</td><td>Preços indicativos</td><td>“A partir de” por linha (opcional)</td></tr>
+    <tr><td>☐</td><td>Contactos</td><td>Confirmar morada, pin no Google Maps, horário, números WhatsApp por divisão</td></tr>
+    <tr><td>☐</td><td>Emails</td><td>Lista de emails de notificação por divisão + cópia para gestão</td></tr>
+    <tr><td>☐</td><td>Redes sociais</td><td>Links oficiais de Facebook e Instagram; acesso de administrador à conta Meta Business</td></tr>
+    <tr><td>☐</td><td>Utilizadores</td><td>Nomes e emails de quem vai gerir o site e os pedidos</td></tr>
+    <tr><td>☐</td><td>Catálogos</td><td>PDFs finais (mobiliário, peças, perfil da empresa)</td></tr>
+    <tr><td>☐</td><td>Legal</td><td>Validação da política de privacidade; prazo de retenção de dados</td></tr>
+    <tr><td>☐</td><td>Comercial</td><td>Prazo, orçamento, fornecedor de alojamento, contrato de manutenção</td></tr>
+  </table>
+  <div class="ok"><b>Resumo para o desenvolvedor:</b> WordPress + tema próprio leve + plugin próprio “mqs-core” + no máximo 10 plugins aprovados. Tudo editável no painel, tudo em nome da MQS, tudo documentado, tudo no Git. Simples hoje, fácil de manter amanhã, pronto para crescer.</div>
+</section>
+
+</body>
+</html>
