@@ -37,6 +37,8 @@ if (burger) burger.addEventListener('click', () => {
   const open = document.body.classList.toggle('menu-open');
   burger.setAttribute('aria-expanded', open);
 });
+// fechar o menu do telemóvel ao escolher uma ligação
+$$('.nav a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); if (burger) burger.setAttribute('aria-expanded', 'false'); }));
 
 $$('.nav__drop').forEach(drop => {
   const btn = $('button', drop);
@@ -60,7 +62,8 @@ if (promo) {
   const end = promo.dataset.end ? new Date(promo.dataset.end + 'T23:59:59') : null;
   let closed = false; try { closed = sessionStorage.getItem('mqs-promo') === promo.dataset.id; } catch (e) {}
   if ((end && end < new Date()) || closed) promo.hidden = true;
-  $('.promo__close', promo)?.addEventListener('click', () => {
+  const pc = $('.promo__close', promo);
+  if (pc) pc.addEventListener('click', () => {
     promo.hidden = true; try { sessionStorage.setItem('mqs-promo', promo.dataset.id); } catch (e) {}
   });
 }
@@ -78,8 +81,8 @@ if (waTip) {
   const now = new Date(), h = now.getHours(), H = MQS_CONFIG.horario;
   const aberto = H.dias.includes(now.getDay()) && h >= H.abre && h < (now.getDay() === 6 ? H.sabadoFecha : H.fecha);
   waTip.textContent = aberto ? T('Estamos online — resposta rápida', 'We are online — quick reply') : T('Deixe mensagem — respondemos no próximo dia útil', 'Leave a message — we reply next business day');
-  setTimeout(() => $('.wa-float')?.classList.add('show-tip'), 4000);
-  setTimeout(() => $('.wa-float')?.classList.remove('show-tip'), 11000);
+  const wf = $('.wa-float');
+  if (wf) { setTimeout(() => wf.classList.add('show-tip'), 4000); setTimeout(() => wf.classList.remove('show-tip'), 11000); }
 }
 
 /* ---------- Vídeo do hero: não carrega em poupança de dados / movimento reduzido ---------- */
@@ -95,8 +98,11 @@ $$('.reel').forEach(r => {
   const v = $('video', r);
   const play = () => { v.play().catch(() => {}); r.classList.add('is-playing'); track('video_play', { video: v.dataset.name }); };
   const stop = () => { v.pause(); r.classList.remove('is-playing'); };
-  r.addEventListener('mouseenter', play);
-  r.addEventListener('mouseleave', stop);
+  // passar o rato só em computadores; no telemóvel um toque toca / pára
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    r.addEventListener('mouseenter', play);
+    r.addEventListener('mouseleave', stop);
+  }
   r.addEventListener('click', () => (v.paused ? play() : stop()));
   r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); v.paused ? play() : stop(); } });
 });
@@ -176,7 +182,7 @@ $$('form[data-mqs-form]').forEach(form => {
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if ($('.hp input', form)?.value) return; // anti-spam (campo-isca)
+    const hp = $('.hp input', form); if (hp && hp.value) return; // anti-spam (campo-isca)
 
     // Validação simples
     let ok = true;
@@ -187,7 +193,7 @@ $$('form[data-mqs-form]').forEach(form => {
       if (f) f.classList.toggle('is-invalid', bad);
       if (bad) ok = false;
     });
-    if (!ok) { $('.is-invalid input, .is-invalid select, .is-invalid textarea, [required]:invalid', form)?.focus(); return; }
+    if (!ok) { const bad = $('.is-invalid input, .is-invalid select, .is-invalid textarea, [required]:invalid', form); if (bad) bad.focus(); return; }
 
     const div = sel ? sel.value : form.dataset.mqsForm;
     const ref = `MQS-${div}-${new Date().getFullYear()}-${String(Date.now()).slice(-5)}`;
@@ -213,7 +219,7 @@ $$('form[data-mqs-form]').forEach(form => {
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
-  $$('input, select, textarea', form).forEach(i => i.addEventListener('input', () => i.closest('.field')?.classList.remove('is-invalid')));
+  $$('input, select, textarea', form).forEach(i => i.addEventListener('input', () => { const f = i.closest('.field'); if (f) f.classList.remove('is-invalid'); }));
 });
 
 /* ---------- Aviso de cookies (Analytics/Pixel só carregam após "Aceitar") ---------- */

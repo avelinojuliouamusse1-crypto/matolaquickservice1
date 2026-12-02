@@ -68,3 +68,37 @@ hero-mqs.mp4 / poster-hero.webp  <- montagem das fotos cozinha-moderna, escritor
 projecto-salas-aula.mp4  <- BASE DE DADOS RECENTES\FFFFFFFFFFFJ.mp4 (obra real)
 projecto-closet.mp4  <- BASE DE DADOS RECENTES\FJFM.mp4 (obra real)
 projecto-cozinha-ilha.mp4  <- BASE DE DADOS RECENTES\WhatsApp Video 2026-11-25 at 12.48.31 PM.mp4 (obra real)
+
+--- Actualização Dez 2026: fotos e vídeos reais de obras MQS (pasta "actualizacao Matola quick") ---
+obra-cozinha-preta.webp  <- IMG-20260915-WA0048.jpg
+obra-cozinha-preta-2.webp <- IMG-20260915-WA0050.jpg
+obra-cozinha-ilha.webp   <- IMG-20261125-WA0010.jpg
+obra-cozinha-l-branca.webp <- IMG_4373.JPG
+obra-cozinha-lacada.webp <- IMG-20261125-WA0003.jpg
+obra-sala-tv-larga.webp  <- IMG_4358.JPG
+obra-sala-tv.webp        <- IMG_4342.JPG
+obra-movel-tv.webp       <- IMG_4355.JPG
+obra-sala-tecto.webp     <- IMG_4357.JPG
+obra-escritorio-quarto.webp <- IMG_4350.JPG
+obra-roupeiros-altos.webp <- IMG-20261125-WA0007.jpg
+obra-roupeiro-lacado.webp <- IMG_4354.JPG
+obra-roupeiro-gavetas.webp <- IMG_4337.JPG
+obra-closet.webp         <- IMG-20261125-WA0004.jpg
+obra-roupeiro.webp       <- IMG-20261125-WA0006.jpg
+obra-tecto-falso.webp    <- IMG-20260915-WA0055.jpg
+obra-tecto-falso-2.webp  <- IMG-20260915-WA0056.jpg
+obra-loja-tecto.webp     <- IMG-20260915-WA0054.jpg
+obra-wc.webp             <- IMG_4363.JPG
+obra-wc-2.webp           <- IMG_4339.JPG
+obra-estante.webp        <- IMG-20261125-WA0014.jpg
+cliente-palma.webp       <- palma-logo.png (substitui Vodacom)
+obra-sala-tv.mp4         <- IMG_4340.MOV.mp4   (4K 101 MB -> 720p 1,4 MB)
+obra-casa-de-banho.mp4   <- IMG_4364.MOV.mp4   (138 MB -> 2,5 MB)
+obra-quarto-comoda.mp4   <- IMG_4366.MOV.mp4   (103 MB -> 1,5 MB)
+obra-closet-branco.mp4   <- IMG_4367.MOV.mp4   (64 MB -> 0,7 MB)
+obra-cozinha-branca.mp4  <- IMG_4369.MOV.mp4   (152 MB -> 2,3 MB)
+obra-cozinha-l.mp4       <- IMG_4375.MOV.mp4   (58 MB -> 1,0 MB)
+hero-mqs.mp4             <- montagem de obra-loja-tecto, obra-sala-tv-larga, obra-cozinha-ilha, obra-tecto-falso, cozinha-moderna
+
+# Dez 2026: vídeos estabilizados (vidstab) a partir dos originais; capas regeneradas.
+cozinha-showroom.webp    <- imagem enviada pelo cliente (cozinha do showroom)

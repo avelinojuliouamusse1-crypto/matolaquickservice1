@@ -49,7 +49,7 @@ FB = '#'  # [A PREENCHER: link oficial do Facebook]
 IGL = '#' # [A PREENCHER: link oficial do Instagram]
 
 DIVS = [
-  ('mobiliario.html', 'cozinha-vermelha', 'Mobiliário & Interiores', 'Cozinhas, salas, quartos e roupeiros por medida'),
+  ('mobiliario.html', 'obra-cozinha-preta', 'Mobiliário & Interiores', 'Cozinhas, salas, quartos e roupeiros por medida'),
   ('eletrodomesticos.html', 'eletro-grupo', 'Eletrodomésticos', 'Fornos, placas, frio, lavagem, imagem e som'),
   ('institucional.html', 'escritorio-open', 'Escritório & Institucional', 'Mobiliário de escritório, EPI e fornecimento a projectos'),
   ('logistica.html', 'camiao-vermelho', 'Logística & Transporte', 'Transporte, distribuição e apoio a projectos'),
@@ -74,9 +74,9 @@ def head(title, desc, page, wa_msg):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 <script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"LocalBusiness","name":"Matola Quick Service, LDA","alternateName":"MQS","foundingDate":"2003","telephone":"+258843113110","email":"mqs@matolaquickservice.co.mz","url":"https://matolaquickservice.co.mz","address":{{"@type":"PostalAddress","streetAddress":"Av./Rua 05 de Fevereiro, Bairro Matola G, C700, 2253","addressLocality":"Matola","addressCountry":"MZ"}}}}
+{{"@context":"https://schema.org","@type":"LocalBusiness","name":"Matola Quick Service, LDA","alternateName":"MQS","foundingDate":"2022","telephone":"+258843113110","email":"mqs@matolaquickservice.co.mz","url":"https://matolaquickservice.co.mz","address":{{"@type":"PostalAddress","streetAddress":"Av./Rua 05 de Fevereiro, Bairro Matola G, C700, 2253","addressLocality":"Matola","addressCountry":"MZ"}}}}
 </script>
 </head>
 <body data-page="{page}" data-wa="{wa_msg}">
@@ -129,7 +129,7 @@ def footer():
     <div class="footer__top">
       <div class="footer__brand">
         <a class="logo logo--light" href="index.html"><b>MQS</b><small>Matola Quick Service, LDA</small></a>
-        <p>Qualidade, confiança e soluções à sua medida. Desde 2003 a servir famílias, empresas, instituições e projectos em Moçambique.</p>
+        <p>Qualidade, confiança e soluções à sua medida. Desde 2022 a servir famílias, empresas, organizações e projectos em Moçambique.</p>
         <div class="social-mini">
           <a href="{FB}" aria-label="Facebook" target="_blank" rel="noopener">{IC["fb"]}</a>
           <a href="{IGL}" aria-label="Instagram" target="_blank" rel="noopener">{IC["ig"]}</a>
@@ -144,6 +144,7 @@ def footer():
         <li><a href="institucional.html#fornecedor">Registo de fornecedor</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
       <div><h4>Contacto</h4><ul class="footer__contact">
         <li><small>Telefone / WhatsApp</small><a href="tel:+258843113110"><b>+258 84 311 3110</b></a></li>
+        <li><small>Comercial — Eulália Arlete</small><a href="tel:+258870411411"><b>+258 87 041 1411</b></a></li>
         <li><small>Email</small><a href="mailto:mqs@matolaquickservice.co.mz"><b>mqs@matolaquickservice.co.mz</b></a></li>
         <li><small>Morada</small><b>Av./Rua 05 de Fevereiro, Bairro Matola G / C700, 2253</b></li>
         <li><small>Horário</small><b>Seg–Sex 8h–17h · Sáb 8h–12h</b></li></ul></div>
@@ -162,10 +163,27 @@ def footer():
   <p><b>Usamos cookies</b> para medir visitas e melhorar o site. Pode aceitar ou recusar — o site funciona na mesma. <a href="privacidade.html#cookies">Saber mais</a></p>
   <div class="btn-row"><button class="btn btn--red btn--sm" data-cookies="sim">Aceitar</button><button class="btn btn--line btn--sm" data-cookies="nao">Recusar</button></div>
 </div>
-<script src="assets/js/main.js?v=3" defer></script>
+<script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>
 '''
+
+def showroom_cozinha(grey=False):
+    return f'''<section class="section{' section--grey' if grey else ''}"><div class="wrap split showroom-k">
+  <div class="split__img reveal"><img src="assets/img/cozinha-showroom.webp" alt="Cozinha em exposição no showroom MQS na Matola" loading="lazy">
+    <div class="split__float"><b>Showroom</b><span>Em exposição na Matola</span></div></div>
+  <div class="reveal">
+    <span class="eyebrow">Venha ver ao vivo</span>
+    <h2>A cozinha do nosso showroom</h2>
+    <p class="lead">Lacado vermelho e branco, ilha em preto brilhante, colunas de encastre e iluminação embutida — produzida na nossa fábrica e montada pela nossa equipa.</p>
+    <ul class="checks">
+      <li>{IC["check"]} Toque nos materiais, acabamentos e ferragens</li>
+      <li>{IC["check"]} Adaptamos cores, medidas e layout à sua casa</li>
+      <li>{IC["check"]} Projecto 3D e orçamento sem compromisso</li>
+    </ul>
+    <div class="btn-row"><a class="btn btn--red" href="contacto.html?servico=INT&amp;linha=Cozinha como a do showroom#orcamento">Quero uma cozinha assim {IC["arrow"]}</a><a class="btn btn--dark" href="https://www.google.com/maps/search/?api=1&amp;query=Matola+Quick+Service+Matola" target="_blank" rel="noopener">{IC["pin"]} Como chegar</a></div>
+  </div>
+</div></section>'''
 
 def phero(img, eyebrow, title, text, crumbs, buttons, red=False, video=None):
     cr = ' <span aria-hidden="true">/</span> '.join(crumbs)
@@ -322,6 +340,12 @@ def reel(video, poster, cat, title):
   <div class="reel__cap"><small>{cat}</small><h3>{title}</h3></div>
 </div>'''
 
+REELS_NOVOS = [reel('obra-cozinha-branca', 'poster-obra-cozinha-branca', 'Cozinha · Obra real', 'Cozinha branca com vitrines'),
+              reel('obra-casa-de-banho', 'poster-obra-casa-de-banho', 'Casa de banho · Obra real', 'Casa de banho com móvel suspenso'),
+              reel('obra-sala-tv', 'poster-obra-sala-tv', 'Sala · Obra real', 'Parede de TV com móvel suspenso'),
+              reel('obra-cozinha-l', 'poster-obra-cozinha-l', 'Cozinha · Obra real', 'Cozinha em L com ilha'),
+              reel('obra-closet-branco', 'poster-obra-closet-branco', 'Quarto · Obra real', 'Closet branco por medida'),
+              reel('obra-quarto-comoda', 'poster-obra-quarto-comoda', 'Quarto · Obra real', 'Cómoda e roupeiro lacados')]
 REELS = (reel('projecto-cozinha-ilha', 'poster-projecto-cozinha-ilha', 'Cozinha · Obra real', 'Cozinha com ilha e bancada em pedra')
          + reel('projecto-closet', 'poster-projecto-closet', 'Quarto · Obra real', 'Closet com iluminação LED')
          + reel('projecto-salas-aula', 'poster-projecto-salas-aula', 'Institucional · Obra real', 'Mobiliário para salas de aula'))
@@ -334,13 +358,13 @@ def hl(img, typ, cls, date, title, text, link='destaques.html', until=None, idv=
   <div class="hl__body"><span class="hl__date">{IC["cal"]} {date}</span><h3>{title}</h3><p>{text}</p><a class="link-arrow" href="{link}">Ler mais {IC["arrow"]}</a></div>
 </article>'''
 
-HL_PROMO = hl('cozinha-moderna', 'Promoção', 'promocao', 'Válida até 31 Dez 2026', 'Campanha de Fim de Ano em cozinhas por medida', 'Projecto 3D sem custo e condições especiais para cozinhas encomendadas até ao fim do ano. <span class="fill">[A PREENCHER: condições reais]</span>', 'destaques.html#promo-cozinhas', '2026-12-31')
+HL_PROMO = hl('cozinha-showroom', 'Promoção', 'promocao', 'Válida até 31 Dez 2026', 'Campanha de Fim de Ano em cozinhas por medida', 'Projecto 3D sem custo e condições especiais para cozinhas encomendadas até ao fim do ano. <span class="fill">[A PREENCHER: condições reais]</span>', 'destaques.html#promo-cozinhas', '2026-12-31')
 HL_SOCIAL = hl('sala-aula', 'Acção social', 'social', '<span class="fill">[A PREENCHER: data]</span>', 'Carteiras novas para escolas da comunidade', 'A MQS apoiou a renovação de salas de aula com mobiliário escolar produzido pela nossa equipa. <span class="fill">[A PREENCHER: escola e detalhes]</span>')
 HL_EVENT = hl('loja-mqs', 'Evento', 'evento', '<span class="fill">[A PREENCHER: data]</span>', 'Dia Aberto no Showroom da Matola', 'Venha conhecer materiais, acabamentos e falar com os nossos projectistas. Café, ofertas e descontos no dia. <span class="fill">[A PREENCHER]</span>')
 HL_NEWS = hl('camiao-estrada', 'Novidade', 'novidade', 'Novembro 2026', 'MQS reforça a área de Logística & Transporte', 'Transporte, recolha e distribuição para empresas, organizações e projectos — pontual ou mediante contrato.', 'logistica.html')
 
 def instagram():
-    imgs = ['cozinha-madeira', 'sl-painel', 'escritorio-foto', 'camiao-vermelho', 'cozinha-l', 'recepcao-balcao', 'sl-laranja', 'eletro-grupo']
+    imgs = ['obra-cozinha-preta', 'obra-sala-tv-larga', 'obra-tecto-falso', 'camiao-vermelho', 'obra-cozinha-ilha', 'obra-wc', 'obra-roupeiros-altos', 'eletro-grupo']
     return ''.join(f'<a href="{IGL}" target="_blank" rel="noopener" aria-label="Ver publicação no Instagram"><img src="assets/img/{i}.webp" alt="" loading="lazy"></a>' for i in imgs)
 
 def write(name, html):
@@ -358,28 +382,28 @@ for n, (h, img, t, d) in enumerate(DIVS, 1):
   <div class="div-card__body"><h3>{t}</h3><p>{d}.</p><div class="chips">{''.join(f'<span>{c}</span>' for c in chips)}</div></div></a>'''
 
 proj_home = ''
-for img, cat, title, place in [('cozinha-madeira', 'Mobiliário · Cozinha', 'Cozinha planeada em madeira e branco', 'Matola · <span class="fill">[A PREENCHER: ano]</span>'),
+for img, cat, title, place in [('obra-cozinha-preta', 'Mobiliário · Cozinha', 'Cozinha lacada preta com bancada em pedra', 'Matola · <span class="fill">[A PREENCHER: ano]</span>'),
                                ('sala-aula', 'Institucional', 'Mobiliário para salas de aula', '<span class="fill">[A PREENCHER: cliente / local]</span>'),
                                ('recepcao-balcao', 'Escritório', 'Balcão de recepção por medida', '<span class="fill">[A PREENCHER: cliente / local]</span>')]:
     proj_home += f'<a class="proj-card reveal" href="projectos.html"><div class="proj"><img src="assets/img/{img}.webp" alt="{title}" loading="lazy"><span class="badge-real">Obra real MQS</span></div><div class="proj__meta"><small>{cat}</small><h3>{title}</h3><p>{place}</p></div></a>'
 
-CLIENTES = [('edm', 'Electricidade de Moçambique'), ('cfm', 'CFM — Portos e Caminhos de Ferro de Moçambique'), ('vodacom', 'Vodacom'), ('cimentos', 'Cimentos de Moçambique'), ('tropigalia', 'Tropigalia'), ('hisense', 'Hisense')]
+CLIENTES = [('edm', 'Electricidade de Moçambique'), ('cfm', 'CFM — Portos e Caminhos de Ferro de Moçambique'), ('palma', 'Palma — Companhia de Seguros'), ('cimentos', 'Cimentos de Moçambique'), ('tropigalia', 'Tropigalia'), ('hisense', 'Hisense')]
 MARCAS = [('samsung', 'Samsung'), ('lg', 'LG'), ('hisense', 'Hisense'), ('haier', 'Haier'), ('bosch', 'Bosch'), ('gree', 'Gree'), ('depoint', 'DePoint')]
 
-index = head('MQS — Matola Quick Service | Mobiliário por medida, Eletrodomésticos, Logística e Peças Auto', 'Desde 2003 em Moçambique: mobiliário por medida e interiores, eletrodomésticos, mobiliário de escritório, logística e transporte, e peças auto. Peça o seu orçamento.', 'inicio', 'Olá MQS, vi o vosso site e gostaria de mais informações.') + header('index.html') + f'''
+index = head('MQS — Matola Quick Service | Mobiliário por medida, Eletrodomésticos, Logística e Peças Auto', 'Desde 2022 em Moçambique: mobiliário por medida e interiores, eletrodomésticos, mobiliário de escritório, logística e transporte, e peças auto. Peça o seu orçamento.', 'inicio', 'Olá MQS, vi o vosso site e gostaria de mais informações.') + header('index.html') + f'''
 <section class="hero">
   <div class="hero__media"><video src="assets/video/hero-mqs.mp4" poster="assets/img/poster-hero.webp" autoplay muted loop playsinline data-autoplay></video></div>
   <div class="wrap hero__inner">
     <div>
       <h1>Soluções completas para a sua <em>casa</em>, empresa e projecto.</h1>
-      <p>Mobiliário por medida, eletrodomésticos, equipamento de escritório, logística e peças auto — com a qualidade e a confiança de mais de 20 anos.</p>
+      <p>Mobiliário por medida, eletrodomésticos, equipamento de escritório, logística e peças auto — com fábrica própria e uma equipa dedicada do projecto à entrega.</p>
       <div class="btn-row">{btn_quote('INT')}<a class="btn btn--ghost" href="#solucoes">Ver soluções</a></div>
     </div>
   </div>
 </section>
 
 <section class="stats"><div class="wrap"><div class="stats__grid reveal">
-  <div class="stat stat--dark"><b>20<i>+</i></b><span>anos no mercado moçambicano</span></div>
+  <div class="stat stat--dark"><b>2022</b><span>início das operações, com fábrica própria</span></div>
   <div class="stat"><b>1500<i>+</i></b><span>projectos entregues</span></div>
   <div class="stat"><b>1100<i>+</i></b><span>clientes directos</span></div>
   <div class="stat"><b>24<i>h</i></b><span>para responder ao seu pedido de orçamento</span></div>
@@ -389,6 +413,7 @@ index = head('MQS — Matola Quick Service | Mobiliário por medida, Eletrodomé
   <div class="head"><div><span class="eyebrow">As nossas soluções</span><h2>Tudo o que precisa, num só parceiro</h2><p class="lead">Cinco áreas de negócio com a mesma promessa: qualidade, prazos cumpridos e acompanhamento do início ao fim.</p></div>{btn_quote('INT', 'Pedir orçamento')}</div>
   <div class="divs">{divcards}</div>
 </div></section>
+{showroom_cozinha(True)}
 
 <section class="section section--grey"><div class="wrap">
   <div class="head"><div><span class="eyebrow">Projectos</span><h2>Trabalho real, entregue em Moçambique</h2><p class="lead">Cada projecto é medido, desenhado e montado pela nossa equipa. Veja alguns dos trabalhos mais recentes.</p></div><a class="btn btn--line" href="projectos.html">Ver todos os projectos {IC["arrow"]}</a></div>
@@ -397,7 +422,7 @@ index = head('MQS — Matola Quick Service | Mobiliário por medida, Eletrodomé
 
 <section class="section"><div class="wrap">
   <div class="head"><div><span class="eyebrow">Em vídeo</span><h2>Obras reais, sem filtros</h2><p class="lead">Vídeos gravados nas nossas obras. Passe o rato ou toque para ver.</p></div><a class="btn btn--line" href="{IGL}" target="_blank" rel="noopener">{IC["ig"]} Mais no Instagram</a></div>
-  <div class="reels">{REELS}</div>
+  <div class="reels">{''.join(REELS_NOVOS[:3])}</div>
 </div></section>
 
 <section class="section section--dark"><div class="wrap">
@@ -406,11 +431,11 @@ index = head('MQS — Matola Quick Service | Mobiliário por medida, Eletrodomé
       <button class="vframe__btn" type="button" aria-label="Ver vídeo institucional"><span>{IC["play"]}</span></button></div>
     <div class="reveal">
       <span class="eyebrow">Conheça a MQS</span>
-      <h2>Da pequena loja de 2003 ao parceiro de grandes projectos</h2>
-      <p class="lead">Começámos em Maputo com eletrodomésticos, acessórios auto e som. Hoje, com parceiros sul-africanos, entregamos soluções completas a famílias, empresas e instituições.</p>
+      <h2>Fábrica própria, soluções completas</h2>
+      <p class="lead">Desde 2022 fabricamos cozinhas por medida, tectos falsos, lavandarias e mobiliário para quartos, e fornecemos electrodomésticos, transporte e logística a famílias, empresas e organizações.</p>
       <ul class="checks">
         <li>{IC["check"]} Produção e montagem por equipa própria</li>
-        <li>{IC["check"]} Fornecimento a Governo, ONGs e mega-projectos</li>
+        <li>{IC["check"]} Clientes particulares, empresas e organizações</li>
         <li>{IC["check"]} Showroom na Matola para ver materiais e acabamentos</li>
       </ul>
       <a class="btn btn--red" href="sobre.html">A nossa história {IC["arrow"]}</a>
@@ -454,26 +479,24 @@ index = head('MQS — Matola Quick Service | Mobiliário por medida, Eletrodomé
 write('index.html', index)
 
 # =============================================================== SOBRE
-sobre = head('Sobre nós — MQS Matola Quick Service', 'Desde 2003 em Moçambique. Conheça a história, a missão e a equipa da Matola Quick Service.', 'sobre', 'Olá MQS, gostaria de conhecer melhor a vossa empresa.') + header('sobre.html') + phero('loja-mqs', 'Sobre nós', 'Mais de 20 anos a construir confiança', 'Uma empresa moçambicana que cresceu ao lado dos seus clientes — de famílias a mega-projectos.', ['<a href="index.html">Início</a>', '<span>Sobre</span>'], btn_quote('INT', 'Fale connosco')) + f'''
+sobre = head('Sobre nós — MQS Matola Quick Service', 'Empresa moçambicana desde 2022: fábrica própria de mobiliário por medida, design de interiores, electrodomésticos e logística.', 'sobre', 'Olá MQS, gostaria de conhecer melhor a vossa empresa.') + header('sobre.html') + phero('loja-mqs', 'Sobre nós', 'Soluções à medida, com fábrica própria', 'Empresa moçambicana com operações desde 2022 — mobiliário por medida, interiores, electrodomésticos e logística.', ['<a href="index.html">Início</a>', '<span>Sobre</span>'], btn_quote('INT', 'Fale connosco')) + f'''
 <section class="section"><div class="wrap split">
   <div class="reveal">
     <span class="eyebrow">Quem somos</span>
-    <h2>Decoração de interiores: o equilíbrio perfeito</h2>
-    <p class="lead">Bem-vindo a uma curadoria exclusiva dedicada a transformar o seu ambiente num refúgio de sofisticação, funcionalidade e conforto.</p>
-    <p>A nossa missão é unir o design contemporâneo à alta performance tecnológica, garantindo que cada detalhe do seu espaço reflita a sua personalidade e exigência. Acreditamos que um ambiente bem planeado é a base de uma vida com mais qualidade.</p>
-    <p>Começámos em Maputo em 2003, como uma pequena unidade dedicada ao fornecimento de eletrodomésticos, acessórios automóveis e equipamento de som, sempre com preço competitivo e qualidade consistente. Ao longo dos anos apoiámos instituições governamentais, ONGs e mega-projectos. Hoje, com o apoio estratégico dos nossos parceiros sul-africanos, trazemos materiais industriais, dispositivos e artigos de alta tecnologia para ficarmos mais perto de si.</p>
+    <h2>Uma empresa moçambicana de soluções completas</h2>
+    <p class="lead">A Matola Quick Service, Lda. iniciou as suas operações em 2022 e dedica-se ao mobiliário por medida, ao design de interiores, à comercialização de electrodomésticos e acessórios e aos serviços de transporte e logística.</p>
+    <p>Contamos com fábrica própria, onde produzimos cozinhas por medida, tectos falsos, lavandarias, mobiliário para quartos e outras soluções para organizar, decorar e aproveitar melhor os espaços residenciais e comerciais.</p>
+    <p>Complementamos a oferta com electrodomésticos, equipamentos e acessórios, e com transporte, recolha, entrega e distribuição de mercadorias, materiais e equipamentos — com responsabilidade, pontualidade e acompanhamento. Trabalhamos com particulares, empresas e organizações e estamos disponíveis para novas parcerias e projectos.</p>
   </div>
-  <div class="split__img reveal"><img src="assets/img/cozinha-moderna.webp" alt="Cozinha moderna por medida MQS" loading="lazy">
-    <div class="split__float"><b>2003</b><span>Fundada em Maputo, hoje na Matola</span></div></div>
+  <div class="split__img reveal"><img src="assets/img/obra-cozinha-preta.webp" alt="Cozinha por medida produzida pela MQS" loading="lazy">
+    <div class="split__float"><b>2022</b><span>Início das operações · Matola</span></div></div>
 </div></section>
 
 <section class="section section--grey"><div class="wrap">
   <div class="head"><div><span class="eyebrow">A nossa história</span><h2>Linha do tempo</h2></div></div>
   <div class="timeline">
-    <div class="tl reveal"><b>2003</b><div><h3>O início em Maputo</h3><p>Fornecimento de eletrodomésticos, acessórios automóveis e equipamento de som.</p></div></div>
-    <div class="tl reveal"><b>2007</b><div><h3>Primeiros clientes institucionais</h3><p>Fornecimento a instituições governamentais e ONGs.</p></div></div>
-    <div class="tl reveal"><b>2015</b><div><h3>Mega-projectos e parceria sul-africana</h3><p>Materiais industriais, dispositivos e tecnologia com parceiros na África do Sul.</p></div></div>
-    <div class="tl reveal"><b>2022</b><div><h3>Showroom na Matola e mobiliário por medida</h3><p>Cozinhas, roupeiros, salas e escritórios desenhados e montados pela nossa equipa.</p></div></div>
+    <div class="tl reveal"><b>2022</b><div><h3>Início das operações</h3><p>Fábrica própria de mobiliário por medida e design de interiores na Matola.</p></div></div>
+    <div class="tl reveal"><b>1500+</b><div><h3>Projectos entregues</h3><p>Cozinhas, tectos falsos, lavandarias, quartos, casas de banho e escritórios para particulares e empresas.</p></div></div>
     <div class="tl reveal"><b>Hoje</b><div><h3>Cinco áreas, um só parceiro</h3><p>Mobiliário & Interiores, Eletrodomésticos, Escritório & Institucional, Logística & Transporte e Peças Auto.</p></div></div>
   </div>
 </div></section>
@@ -482,7 +505,7 @@ sobre = head('Sobre nós — MQS Matola Quick Service', 'Desde 2003 em Moçambiq
   <div class="head"><div><span class="eyebrow">Os nossos valores</span><h2>O que nos guia</h2><p class="lead"><span class="fill">[A PREENCHER: validar missão, visão e valores]</span></p></div></div>
   <div class="grid g-4">
     {svc('star', 'Qualidade', 'Materiais seleccionados e acabamento cuidado em cada peça.')}
-    {svc('shield', 'Confiança', 'Mais de 20 anos de relações duradouras com clientes e parceiros.')}
+    {svc('shield', 'Confiança', 'Relações profissionais duradouras, baseadas na qualidade e no compromisso.')}
     {svc('clock', 'Pontualidade', 'Prazos combinados são prazos cumpridos.')}
     {svc('hand', 'Responsabilidade', 'Acompanhamos cada projecto do início ao fim.')}
   </div>
@@ -517,12 +540,14 @@ def amb(n, img, title, text, items, thumbs, linha, price=None):
 </article>'''
 
 mob = head('Mobiliário por Medida & Interiores — MQS', 'Cozinhas em L, em U, lineares e com ilha, roupeiros, closets, salas e painéis de TV por medida na Matola e Maputo.', 'mobiliario', 'Olá MQS, gostaria de um orçamento para mobiliário por medida.') + header('mobiliario.html') + phero('cozinha-moderna', 'Divisão 01 · Mobiliário & Interiores', 'Mobiliário por medida que transforma a sua casa', 'Cozinhas, roupeiros, salas e escritórios desenhados para o seu espaço — com projecto 3D, produção própria e montagem.', ['<a href="index.html">Início</a>', '<a href="index.html#solucoes">Soluções</a>', '<span>Mobiliário & Interiores</span>'], btn_quote('INT') + btn_wa(msg='Olá MQS, gostaria de um orçamento para mobiliário por medida.')) + f'''
+{showroom_cozinha()}
 <section class="section section--grey"><div class="wrap">
   <div class="head"><div><span class="eyebrow">Ambientes</span><h2>O que oferecemos</h2><p class="lead">Sala, quarto e cozinha com peças seleccionadas para o dia a dia — elegância atemporal, texturas refinadas e funcionalidade real.</p></div></div>
-  {amb(1, 'cozinha-vermelha', 'Cozinhas planeadas', 'A cozinha é o coração da casa. Desenhamos o layout ideal para o seu espaço e a sua forma de cozinhar.', ['Cozinha em L', 'Cozinha em U', 'Cozinha linear', 'Cozinha com ilha', 'Nichos e garrafeiras iluminadas', 'Eletrodomésticos de encastre'], ['cz-canto', 'cz-coluna', 'cz-encastre', 'cz-placa'], 'Cozinhas', True)}
-  {amb(2, 'sala-tv', 'Sala & living', 'Painéis de TV, mobiliário, mesas de centro e soluções para living com iluminação integrada.', ['Painéis de TV', 'Móveis de TV', 'Mesas de centro', 'Aparadores e buffets'], ['sl-laranja', 'sl-painel', 'sl-mesas', 'sl-aparador'], 'Sala', True)}
-  {amb(3, 'estantes', 'Quartos, roupeiros e closets', 'Arrumação inteligente do chão ao tecto, com portas, gavetas e iluminação à medida.', ['Roupeiros e closets', 'Cabeceiras e toucadores', 'Quartos infantis', 'Escritório no quarto'], ['gavetas-panelas', 'gaveta-talheres', 'compasso', 'dobradica'], 'Quartos', True)}
+  {amb(1, 'obra-cozinha-preta', 'Cozinhas planeadas', 'A cozinha é o coração da casa. Desenhamos o layout ideal para o seu espaço e a sua forma de cozinhar.', ['Cozinha em L', 'Cozinha em U', 'Cozinha linear', 'Cozinha com ilha', 'Nichos e garrafeiras iluminadas', 'Eletrodomésticos de encastre'], ['obra-cozinha-preta-2', 'obra-cozinha-ilha', 'obra-cozinha-l-branca', 'obra-cozinha-lacada'], 'Cozinhas', True)}
+  {amb(2, 'obra-sala-tv-larga', 'Sala & living', 'Painéis de TV, mobiliário, mesas de centro e soluções para living com iluminação integrada.', ['Painéis de TV', 'Móveis de TV', 'Mesas de centro', 'Aparadores e buffets'], ['obra-sala-tv', 'obra-movel-tv', 'obra-sala-tecto', 'obra-escritorio-quarto'], 'Sala', True)}
+  {amb(3, 'obra-roupeiros-altos', 'Quartos, roupeiros e closets', 'Arrumação inteligente do chão ao tecto, com portas, gavetas e iluminação à medida.', ['Roupeiros e closets', 'Cabeceiras e toucadores', 'Quartos infantis', 'Escritório no quarto'], ['obra-roupeiro-lacado', 'obra-roupeiro-gavetas', 'obra-closet', 'obra-roupeiro'], 'Quartos', True)}
   {amb(4, 'recepcao-balcao', 'Hall, aparadores e escritório em casa', 'Primeiras impressões que contam e espaços de trabalho que inspiram.', ['Espelhos e consolas', 'Aparadores e buffets', 'Home office', 'Balcões e recepções'], None, 'Hall e escritorio')}
+  {amb(5, 'obra-tecto-falso', 'Tectos falsos, casas de banho e lavandarias', 'Tectos falsos com iluminação embutida, móveis de casa de banho e lavandarias por medida, produzidos na nossa fábrica.', ['Tectos falsos', 'Iluminação LED embutida', 'Móveis de casa de banho', 'Lavandarias'], ['obra-wc', 'obra-wc-2', 'obra-tecto-falso-2', 'obra-loja-tecto'], 'Tectos e casas de banho', True)}
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -547,7 +572,7 @@ mob = head('Mobiliário por Medida & Interiores — MQS', 'Cozinhas em L, em U, 
 
 <section class="section"><div class="wrap">
   <div class="head"><div><span class="eyebrow">Obras reais</span><h2>Veja o nosso trabalho em vídeo</h2></div><a class="btn btn--line" href="projectos.html">Ver portfólio {IC["arrow"]}</a></div>
-  <div class="reels">{REELS}</div>
+  <div class="reels">{''.join(REELS_NOVOS)}</div>
 </div></section>
 
 <section class="section section--grey"><div class="wrap">
@@ -565,7 +590,7 @@ mob = head('Mobiliário por Medida & Interiores — MQS', 'Cozinhas em L, em U, 
 write('mobiliario.html', mob)
 
 # =============================================================== ELETRODOMÉSTICOS
-ele = head('Eletrodomésticos & Equipamentos — MQS', 'Fornos, placas, frigoríficos, máquinas de lavar, micro-ondas, TV e som para casas, empresas e projectos.', 'eletrodomesticos', 'Olá MQS, gostaria de informações sobre eletrodomésticos.') + header('eletrodomesticos.html') + phero('eletro-grupo', 'Divisão 02 · Eletrodomésticos', 'Eletrodomésticos para casa, empresa e projecto', 'Desde 2003 a fornecer eletrodomésticos com preço competitivo e qualidade consistente — de uma unidade a grandes volumes.', ['<a href="index.html">Início</a>', '<a href="index.html#solucoes">Soluções</a>', '<span>Eletrodomésticos</span>'], btn_quote('ELE') + btn_wa(msg='Olá MQS, gostaria de informações sobre eletrodomésticos.')) + f'''
+ele = head('Eletrodomésticos & Equipamentos — MQS', 'Fornos, placas, frigoríficos, máquinas de lavar, micro-ondas, TV e som para casas, empresas e projectos.', 'eletrodomesticos', 'Olá MQS, gostaria de informações sobre eletrodomésticos.') + header('eletrodomesticos.html') + phero('eletro-grupo', 'Divisão 02 · Eletrodomésticos', 'Eletrodomésticos para casa, empresa e projecto', 'Electrodomésticos, equipamentos e acessórios com preço competitivo e qualidade consistente — de uma unidade a grandes volumes.', ['<a href="index.html">Início</a>', '<a href="index.html#solucoes">Soluções</a>', '<span>Eletrodomésticos</span>'], btn_quote('ELE') + btn_wa(msg='Olá MQS, gostaria de informações sobre eletrodomésticos.')) + f'''
 <section class="section"><div class="wrap">
   <div class="head"><div><span class="eyebrow">Categorias</span><h2>O que fornecemos</h2><p class="lead">Consulte disponibilidade e preço — enviamos proposta para particulares e empresas.</p></div></div>
   <div class="grid g-4">
@@ -586,7 +611,7 @@ ele = head('Eletrodomésticos & Equipamentos — MQS', 'Fornos, placas, frigorí
 </div></section>
 
 <section class="section section--grey"><div class="wrap split">
-  <div class="split__img reveal"><img src="assets/img/cozinha-vermelha.webp" alt="Cozinha com eletrodomésticos de encastre" loading="lazy"><div class="split__float"><b>1+1</b><span>Cozinha e eletrodomésticos num só orçamento</span></div></div>
+  <div class="split__img reveal"><img src="assets/img/obra-cozinha-preta.webp" alt="Cozinha com eletrodomésticos de encastre" loading="lazy"><div class="split__float"><b>1+1</b><span>Cozinha e eletrodomésticos num só orçamento</span></div></div>
   <div class="reveal">
     <span class="eyebrow">Para cozinhas por medida</span>
     <h2>Encastre perfeito, à primeira</h2>
@@ -779,7 +804,7 @@ pec = head('Peças & Acessórios Auto — MQS', 'Peças auto na Matola: suspens�
 <section class="section section--grey"><div class="wrap">
   <div class="grid g-3">
     {svc('shield', 'Qualidade verificada', 'Peças seleccionadas de fornecedores de confiança.')}
-    {svc('tag', 'Bom preço', 'Preço competitivo, como fazemos desde 2003.')}
+    {svc('tag', 'Bom preço', 'Preço competitivo e peças de confiança.')}
     {svc('truck', 'Entrega rápida', 'Entrega na Matola e Maputo. <span class="fill">[A PREENCHER: prazos]</span>')}
   </div>
 </div></section>
@@ -804,21 +829,27 @@ write('pecas.html', pec)
 
 # =============================================================== PROJECTOS
 projects = [
+ ('cozinha-showroom', 'INT', 'Showroom · Cozinha', 'Cozinha em exposição no showroom', 'Showroom MQS, Matola'),
  ('cozinha-moderna', 'INT', 'Cozinha · Mobiliário', 'Cozinha moderna em cinza e branco', 'Matola'),
  ('cozinha-madeira', 'INT', 'Cozinha · Mobiliário', 'Cozinha em madeira com bancada clara', 'Matola'),
- ('cozinha-l', 'INT', 'Cozinha · Mobiliário', 'Cozinha em L com armários altos', 'Maputo'),
+ ('obra-cozinha-preta', 'INT', 'Cozinha · Mobiliário', 'Cozinha lacada preta com bancada em pedra', 'Matola'),
+ ('obra-cozinha-ilha', 'INT', 'Cozinha · Mobiliário', 'Cozinha com ilha em mármore', 'Maputo'),
+ ('obra-sala-tv-larga', 'INT', 'Sala', 'Parede de TV e móvel suspenso', 'Residência'),
+ ('obra-tecto-falso', 'INT', 'Tecto falso', 'Tecto falso com iluminação LED', 'Loja'),
+ ('obra-wc', 'INT', 'Casa de banho', 'Móvel de casa de banho suspenso', 'Residência'),
  ('sala-aula', 'ESC', 'Institucional', 'Mobiliário para salas de aula', 'Instituição de ensino'),
  ('recepcao-balcao', 'ESC', 'Escritório', 'Balcão de recepção por medida', 'Empresa'),
  ('gabinete', 'ESC', 'Escritório', 'Gabinete de direcção', 'Empresa'),
- ('estantes', 'INT', 'Quarto · Roupeiro', 'Roupeiro e estantes por medida', 'Residência'),
+ ('obra-roupeiros-altos', 'INT', 'Quarto · Roupeiro', 'Roupeiros por medida até ao tecto', 'Residência'),
+ ('obra-closet', 'INT', 'Quarto · Closet', 'Closet por medida', 'Residência'),
  ('camiao-vermelho', 'LOG', 'Logística', 'Distribuição de materiais para projecto', 'Várias províncias'),
- ('gavetas-panelas', 'INT', 'Detalhes', 'Gavetas organizadoras de cozinha', 'Matola'),
+ ('obra-estante', 'ESC', 'Escritório', 'Estantes em madeira', 'Empresa'),
 ]
 pcards = ''.join(f'<a class="proj-card reveal" data-cat="{c}" href="contacto.html?servico={c}&amp;linha={t}#orcamento"><div class="proj"><img src="assets/img/{i}.webp" alt="{t}" loading="lazy"><span class="badge-real">Obra MQS</span></div><div class="proj__meta"><small>{k}</small><h3>{t}</h3><p>{p} · <span class="fill">[A PREENCHER: ano / cliente]</span></p></div></a>' for i, c, k, t, p in projects)
 proj = head('Projectos — Portfólio MQS', 'Portfólio de cozinhas, roupeiros, escritórios, mobiliário institucional e logística entregues pela MQS em Moçambique.', 'projectos', 'Olá MQS, vi o vosso portfólio e quero um projecto assim.') + header('projectos.html') + phero('cozinha-madeira', 'Portfólio', 'Projectos entregues', 'Cada projecto conta uma história de confiança. Veja o que já fizemos — e imagine o que podemos fazer por si.', ['<a href="index.html">Início</a>', '<span>Projectos</span>'], btn_quote('INT', 'Quero um projecto assim')) + f'''
 <section class="section"><div class="wrap">
   <div class="head"><div><span class="eyebrow">Em vídeo</span><h2>Obras reais</h2></div></div>
-  <div class="reels">{REELS}</div>
+  <div class="reels">{''.join(REELS_NOVOS) + REELS}</div>
 </div></section>
 <section class="section section--grey"><div class="wrap">
   <div class="head"><div><span class="eyebrow">Galeria</span><h2>Todos os projectos</h2></div></div>
@@ -838,7 +869,7 @@ write('projectos.html', proj)
 dest = head('Destaques — Promoções, Eventos e Acção Social | MQS', 'Promoções, eventos, acções sociais e novidades da Matola Quick Service.', 'destaques', 'Olá MQS, vi um destaque no vosso site e gostaria de saber mais.') + header('destaques.html') + phero('loja-mqs', 'Destaques', 'Promoções, eventos e acção social', 'Acompanhe as campanhas em curso, os nossos eventos e o trabalho que fazemos pela comunidade.', ['<a href="index.html">Início</a>', '<span>Destaques</span>'], '<a class="btn btn--red" href="#promo-cozinhas">Promoção em curso ' + IC['arrow'] + '</a>' + btn_wa(msg='Olá MQS, quero saber mais sobre a promoção em curso.')) + f'''
 <section class="section"><div class="wrap">
   <article class="hl hl--feature reveal" id="promo-cozinhas" data-until="2026-12-31">
-    <div class="hl__img"><img src="assets/img/cozinha-vermelha.webp" alt=""><span class="hl__type">Promoção em curso</span></div>
+    <div class="hl__img"><img src="assets/img/cozinha-showroom.webp" alt="Cozinha em exposição no showroom MQS"><span class="hl__type">Promoção em curso</span></div>
     <div class="hl__body">
       <span class="hl__date">{IC["cal"]} Válida até 31 de Dezembro de 2026</span>
       <h3>Campanha de Fim de Ano: a cozinha dos seus sonhos</h3>
@@ -874,7 +905,7 @@ dest = head('Destaques — Promoções, Eventos e Acção Social | MQS', 'Promo�
 write('destaques.html', dest)
 
 # =============================================================== CONTACTO
-cont = head('Contacto e Orçamento — MQS', 'Peça o seu orçamento à Matola Quick Service. Telefone e WhatsApp +258 84 311 3110, email mqs@matolaquickservice.co.mz.', 'contacto', 'Olá MQS, gostaria de falar com a vossa equipa.') + header('contacto.html') + phero('recepcao-balcao', 'Contacto', 'Fale connosco', 'Peça o seu orçamento, visite o showroom ou fale connosco pelo WhatsApp — respondemos em até 24 horas úteis.', ['<a href="index.html">Início</a>', '<span>Contacto</span>'], '<a class="btn btn--red" href="#orcamento">Pedir orçamento ' + IC['arrow'] + '</a>' + btn_wa()) + f'''
+cont = head('Contacto e Orçamento — MQS', 'Peça o seu orçamento à Matola Quick Service. Telefone e WhatsApp +258 84 311 3110, comercial +258 87 041 1411, email mqs@matolaquickservice.co.mz.', 'contacto', 'Olá MQS, gostaria de falar com a vossa equipa.') + header('contacto.html') + phero('recepcao-balcao', 'Contacto', 'Fale connosco', 'Peça o seu orçamento, visite o showroom ou fale connosco pelo WhatsApp — respondemos em até 24 horas úteis.', ['<a href="index.html">Início</a>', '<span>Contacto</span>'], '<a class="btn btn--red" href="#orcamento">Pedir orçamento ' + IC['arrow'] + '</a>' + btn_wa()) + f'''
 <section class="stats"><div class="wrap"><div class="stats__grid reveal">
   <a class="stat" href="tel:+258843113110"><b style="font-size:1.3rem">{IC["phone"].replace('<svg', '<svg style="width:28px;color:var(--red);margin-bottom:10px"')}+258 84 311 3110</b><span>Telefone</span></a>
   <a class="stat" href="#" data-wa-link><b style="font-size:1.3rem">{IC["wa"].replace('<svg', '<svg style="width:28px;color:#25D366;margin-bottom:10px"')}+258 84 311 3110</b><span>WhatsApp</span></a>
@@ -890,6 +921,7 @@ cont = head('Contacto e Orçamento — MQS', 'Peça o seu orçamento à Matola Q
       <ul class="info-list">
         <li><span class="ic">{IC["pin"]}</span><div><small>Morada</small><b>Av./Rua 05 de Fevereiro, Bairro Matola G / C700, 2253</b><br><span class="fill">[A PREENCHER: confirmar pin no Google Maps]</span></div></li>
         <li><span class="ic">{IC["clock"]}</span><div><small>Horário</small><b>Segunda a Sexta 8h–17h · Sábado 8h–12h</b></div></li>
+        <li><span class="ic">{IC["phone"]}</span><div><small>Contacto comercial</small><b><a href="tel:+258870411411">+258 87 041 1411</a> · Eulália Arlete</b></div></li>
       </ul>
       <a class="btn btn--dark" href="https://www.google.com/maps/search/?api=1&amp;query=Matola+Quick+Service+Matola" target="_blank" rel="noopener">{IC["pin"]} Abrir no Google Maps</a></div>
     <div class="map reveal"><iframe title="Mapa — Matola" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Matola+G,+Matola,+Mo%C3%A7ambique&amp;output=embed"></iframe></div>

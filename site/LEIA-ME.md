@@ -14,7 +14,7 @@ Serve de base visual e de conteúdo para o desenvolvedor, conforme a *Especifica
 ```
 site/
 ├── index.html              Início
-├── sobre.html              Sobre nós (história desde 2003, valores, equipa)
+├── sobre.html              Sobre nós (história desde 2022, valores, equipa)
 ├── mobiliario.html         Divisão 01 — Mobiliário por Medida & Interiores
 ├── eletrodomesticos.html   Divisão 02 — Eletrodomésticos & Equipamentos
 ├── institucional.html      Divisão 03 — Escritório & Institucional (+ #fornecedor)

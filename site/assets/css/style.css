@@ -496,6 +496,9 @@ p { margin: 0 0 1em; }
 .cat img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; width: 100%; }
 .cat h3 { font-size: 1.2rem; margin-bottom: 4px; }
 .cat p { color: var(--muted); font-size: .88rem; margin-bottom: 12px; }
+.cat > div { min-width: 0; }
+.cat .btn { max-width: 100%; white-space: normal; text-align: center; }
+@media (max-width: 1100px) and (min-width: 861px) { .cat { grid-template-columns: 80px 1fr; gap: 14px; } }
 
 /* Animação de entrada */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -506,6 +509,18 @@ p { margin: 0 0 1em; }
 }
 
 /* ---------- 6. RESPONSIVO ---------- */
+/* portáteis e tablets na horizontal: tudo cabe dentro da barra do cabeçalho */
+@media (max-width: 1360px) {
+  .header__bar { gap: 14px; }
+  .header .social-mini { display: none; }
+  .nav > a, .nav__drop > button { padding: 10px 11px; font-size: .92rem; }
+  .header__cta { white-space: nowrap; flex: none; }
+}
+@media (max-width: 1220px) {
+  .nav { gap: 0; }
+  .nav > a, .nav__drop > button { padding: 9px 9px; font-size: .9rem; }
+  .header .lang { margin-left: 0; }
+}
 @media (max-width: 1100px) {
   .nav, .header .lang, .header .social-mini, .header__cta { display: none; }
   .burger { display: grid; }
@@ -569,3 +584,15 @@ p { margin: 0 0 1em; }
   .cookies { left: 12px; right: 84px; bottom: 14px; }
   .cat { grid-template-columns: 90px 1fr; }
 }
+
+/* ---------- iPhone / toque ---------- */
+.reel, [role="button"], .burger, .nav__drop > button, .promo__close, [data-filter], summary { cursor: pointer; -webkit-tap-highlight-color: rgba(0,0,0,0); touch-action: manipulation; }
+@media (max-width: 1100px) {
+  .menu-open .nav { max-height: calc(100dvh - var(--header-h) - 60px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .burger { position: relative; z-index: 3; }
+}
+
+/* cozinha do showroom em destaque */
+.showroom-k .split__float { display: flex; align-items: center; gap: 10px; max-width: none; }
+.showroom-k .split__float b { font-size: 1.15rem; }
+.showroom-k .split__float span { white-space: nowrap; }
